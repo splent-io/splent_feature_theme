@@ -24,7 +24,11 @@
     <meta property="og:site_name" content="{{ site.name }}">
     <meta property="og:title" content="{{ page_title | trim }}">
     {% if meta_desc %}<meta property="og:description" content="{{ meta_desc }}">{% endif %}
-    <meta property="og:url" content="{{ request.base_url }}">
+    {# Same rule as the canonical above: an address that leads nowhere is not
+       one to hand a crawler or a preview card. It also keeps every 404 byte
+       for byte the same page, which is what makes a withheld exam
+       indistinguishable from one that was never written. #}
+    {% if not noindex %}<meta property="og:url" content="{{ request.base_url }}">{% endif %}
     <meta property="og:type" content="{{ og_type | default('website') }}">
     {% if site.locale %}<meta property="og:locale" content="{{ site.locale }}">{% endif %}
     {# og:image only when the product actually ships static/og.png; the theme
