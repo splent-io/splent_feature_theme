@@ -1,6 +1,10 @@
 {% extends "public_base.html" %}
 
-{% block title %}{{ setting('site_404_title', _('Page not found')) }} — {{ site.name }}{% endblock %}
+{# Not a page. The shell answers noindex to crawlers, links no canonical and
+   derives no trail from an address that leads nowhere. #}
+{% set noindex = true %}
+
+{% block title %}{{ setting('site_404_title', _('Page not found')) }} · {{ site.name }}{% endblock %}
 
 {% block head %}
 <style>

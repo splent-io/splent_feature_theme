@@ -15,7 +15,11 @@
     {% set meta_desc = meta_description | default(page_description, true) | default(site.tagline, true) %}
     <title>{{ page_title | trim }}</title>
     {% if meta_desc %}<meta name="description" content="{{ meta_desc }}">{% endif %}
-    <link rel="canonical" href="{{ request.base_url }}">
+    {# A page that sets noindex (the 404 does) is not one a crawler should
+       keep or a reader be led to: it tells robots so, links no canonical,
+       and further down the shell derives no trail from its address. #}
+    {% set noindex = noindex | default(false) %}
+    {% if noindex %}<meta name="robots" content="noindex, nofollow">{% else %}<link rel="canonical" href="{{ request.base_url }}">{% endif %}
 
     <meta property="og:site_name" content="{{ site.name }}">
     <meta property="og:title" content="{{ page_title | trim }}">
@@ -93,7 +97,7 @@
        markup at all when the mode hides it. See blocks/breadcrumb.html and
        the module docstrings of hooks.py and breadcrumbs.py. #}
     {%- if breadcrumb %}{{ render_block('breadcrumb', breadcrumb=breadcrumb) }}
-    {%- else %}
+    {%- elif not noindex %}
     {%- set auto_trail = auto_breadcrumb(page_title | trim, setting('site_breadcrumbs', config.get('SITE_BREADCRUMBS', 'deep'))) %}
     {%- if auto_trail %}{{ render_block('breadcrumb', breadcrumb=auto_trail) }}{% endif %}
     {%- endif %}

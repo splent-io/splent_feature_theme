@@ -25,3 +25,9 @@ def test_menu_editor_is_registered(test_client):
 def test_language_switcher_redirects(test_client):
     response = test_client.get("/lang/es")
     assert response.status_code in (200, 302)
+
+
+def test_the_preview_page_is_gone(test_client):
+    """A public page of development copy in English, linked from nowhere.
+    Removed rather than gated: the shell is previewed on any real page."""
+    assert test_client.get("/theme/preview").status_code == 404

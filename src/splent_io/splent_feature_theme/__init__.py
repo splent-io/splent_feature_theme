@@ -33,6 +33,13 @@ def init_feature(app):
     register_asset(
         "js", "theme.assets", order=0, subfolder="js", filename="countdown.js"
     )
+    # The 404 page. Registered here, after the framework registered the
+    # product's, so the public shell answers instead of the bare page every
+    # older product still ships; see errors.py for why the template alone
+    # was not enough.
+    from splent_io.splent_feature_theme.errors import register_error_pages
+
+    register_error_pages(app)
 
 
 def _make_render_block():

@@ -1,4 +1,5 @@
 import json
+from urllib.parse import urlsplit, urlunsplit
 
 from flask import (
     Response,
@@ -11,10 +12,14 @@ from flask import (
     url_for,
 )
 from flask_babel import gettext as _
-from flask_login import login_required
 
 from splent_io.splent_feature_theme import theme_bp
+from splent_framework.decorators.decorators import role_required
 from splent_framework.services.service_locator import service_proxy
+
+# Appearance and menus are the public face of the site, so editing them is
+# for administrators, not for every account that can sign in.
+PANEL_ROLES = ("admin",)
 
 # Setting keys edited by the Appearance editor (the Customizer analogue).
 APPEARANCE_FIELDS = [
@@ -51,25 +56,41 @@ def robots_txt():
     return Response("\n".join(lines) + "\n", mimetype="text/plain")
 
 
-@theme_bp.route("/theme/preview", methods=["GET"])
-def preview():
-    """Render the public shell with sample blocks — a quick visual smoke test
-    of the theme engine (tokens + composable blocks)."""
-    return render_template("theme/preview.html")
+def back_to(referrer, host):
+    """Where the language switcher sends the reader back to.
+
+    The path and query of the referer when it names this host, else the
+    home. Only those two parts survive, so the answer is an address on this
+    site whatever the header said. A referer is whatever the client chose to
+    send, and following it as it came made /lang/<code> a door to any
+    address someone put in a link.
+    """
+    if not referrer:
+        return "/"
+    parts = urlsplit(referrer)
+    if parts.netloc and parts.netloc.lower() != (host or "").lower():
+        return "/"
+    path = parts.path or "/"
+    # A path that does not start with one slash, or starts with two, is
+    # read by a browser as another host; so is a backslash on some.
+    if not path.startswith("/") or path.startswith("//") or "\\" in path:
+        return "/"
+    return urlunsplit(("", "", path, parts.query, ""))
 
 
 @theme_bp.route("/lang/<code>", methods=["GET"])
 def set_language(code):
     """Language switcher: store the chosen locale in the session (read back by
-    the framework's LocaleManager) and return to the previous page."""
+    the framework's LocaleManager) and return to the previous page, provided
+    that page is on this site."""
     supported = current_app.config.get("BABEL_SUPPORTED_LOCALES", ["en"])
     if code in supported:
         session["locale"] = code
-    return redirect(request.referrer or "/")
+    return redirect(back_to(request.referrer, request.host))
 
 
 @theme_bp.route("/admin/appearance", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_appearance():
     """The Appearance editor — the WordPress Customizer analogue.
 
@@ -87,7 +108,7 @@ def admin_appearance():
 
 
 @theme_bp.route("/admin/menus", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_menus():
     """The Menus editor — composes the main nav from INSTALLED features.
 

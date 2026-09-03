@@ -682,6 +682,39 @@ a:hover { text-decoration: underline; }
     .cms-public .code-block pre { color: #000000; }
 }
 
+/* ── Article body ──────────────────────────────────────────────────────────
+   .prose is the class content features put on rendered rich text, and its
+   typography is theirs. This is only what keeps that text on the screen: a
+   long URL or a word with no space in it used to widen the page on a phone
+   and scroll the whole document sideways, so words may break anywhere they
+   must, code blocks and tables scroll inside their own box, and an image
+   is never wider than the column. */
+.prose {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.prose code { word-break: break-word; }
+/* A code block scrolls; wrapping it would break the commands it shows. */
+.prose pre,
+.prose pre code {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+.prose pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+.prose img,
+.prose video {
+    max-width: 100%;
+    height: auto;
+}
+.prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
 /* ── Lightbox ──────────────────────────────────────────────────────────── */
 /* Rich-text images, anything marked data-lightbox and every image of a
  * gallery (.gallery-grid or [data-lightbox-gallery]) open large over the
