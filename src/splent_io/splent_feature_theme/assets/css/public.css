@@ -192,9 +192,26 @@ a:hover { text-decoration: underline; }
     min-width: 0;
 }
 /* The reader is already here and the same words are the page title just
-   below, so this is the label that gives up room first. The ancestors are the
-   part of the trail that is worth reading, and they stay legible. */
-.breadcrumb-level:last-child { flex-shrink: 3; }
+   below, so this is the label that gives up room first. Its shrink factor is
+   so much larger than the others' that, in practice, it alone shrinks until
+   it reaches its minimum; only then do the ancestors share what is still
+   missing. The ancestors are the part of the trail worth reading, so on a
+   phone they stay whole while the current page keeps its first few letters,
+   enough that the trail never seems to end in a separator. Home is one short
+   word and never shrinks at all. A trail a page passes may open with a long
+   label instead, and that one may still shrink.
+   The current label's floor is the smaller of 4.5em and the label itself,
+   so a short one such as "auth" is never padded out. Its basis is its own
+   text, 4.5em is its preferred width, and a flex item's automatic minimum
+   is the smaller of the two. min(4.5em, max-content) would read the same
+   but is not valid CSS, and the browser would drop the floor. */
+.breadcrumb-level:has(> .breadcrumb-link > .breadcrumb-home-icon) { flex-shrink: 0; }
+.breadcrumb-level:last-child {
+    flex-shrink: 10000;
+    flex-basis: content;
+    width: 4.5em;
+    min-width: auto;
+}
 .breadcrumb-level > * {
     min-width: 0;
     overflow: hidden;
@@ -668,6 +685,15 @@ a:hover { text-decoration: underline; }
     border-radius: var(--brand-radius);
     background: var(--brand-surface);
 }
+/* What a feature flashed before sending the reader here, under the
+   header. The accent on the left says what kind of message it is. */
+.site-flashes { padding-block: 1.25rem; }
+.site-flashes .alert:last-child { margin-bottom: 0; }
+.alert-success { border-left-color: var(--brand-success, #1e7d43); }
+.alert-info { border-left-color: var(--brand-primary); }
+.alert-warning { border-left-color: var(--brand-warning, #9a5b00); }
+.alert-danger { border-left-color: var(--brand-danger, #b3261e); }
+
 /* The narrow column a lone public form (log in, contact) sits in. */
 .form-page { max-width: 26rem; }
 

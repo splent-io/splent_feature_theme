@@ -32,12 +32,14 @@ def test_canonical_and_og_url_point_at_the_requested_url(test_app):
 
 def test_og_title_mirrors_the_title_block_of_the_page(test_app):
     """A page overrides the title block once; <title> and og:title both carry
-    that value, captured from a single render of the block."""
+    that value followed by the site name, captured from a single render of
+    the block."""
     with test_app.test_request_context("/"):
         html = render_template_string(CHILD)
 
-    assert "<title>Tema 1 · EGC</title>" in html
-    assert '<meta property="og:title" content="Tema 1 · EGC">' in html
+    site = html.split('<meta property="og:site_name" content="', 1)[1].split('"', 1)[0]
+    assert f"<title>Tema 1 · EGC · {site}</title>" in html
+    assert f'<meta property="og:title" content="Tema 1 · EGC · {site}">' in html
 
 
 def test_og_site_name_and_default_type(test_app):

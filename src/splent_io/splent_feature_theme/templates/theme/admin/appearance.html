@@ -3,8 +3,10 @@
 {% block title %}{{ _('Appearance') }}{% endblock %}
 
 {% block content %}
+{# The admin panel's page heading, the one the dashboard and Users open
+   with. The card headings below are sections of it, a size smaller. #}
 <div class="d-flex flex-column align-items-start gap-2 mb-4">
-    <h1 class="h3 mb-0">{{ _('Appearance') }}</h1>
+    <h1 class="h2 mb-0"><b>{{ _('Appearance') }}</b></h1>
 </div>
 
 {% with messages = get_flashed_messages(with_categories=true) %}
@@ -17,7 +19,7 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div class="card mb-4">
         <div class="card-header">
-            <h2 class="h5 mb-0">{{ _('Site') }}</h2>
+            <h2 class="h3 mb-0">{{ _('Site') }}</h2>
         </div>
         <div class="card-body">
             <div class="row g-3">
@@ -35,7 +37,7 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="site_brand_mode">{{ _('Header brand') }}</label>
-                    {% set bm = setting('site_brand_mode', 'both') %}
+                    {% set bm = setting('site_brand_mode', defaults.site_brand_mode) %}
                     <select name="site_brand_mode" id="site_brand_mode" class="form-select">
                         <option value="both" {{ 'selected' if bm == 'both' }}>{{ _('Logo + text') }}</option>
                         <option value="logo" {{ 'selected' if bm == 'logo' }}>{{ _('Logo only') }}</option>
@@ -45,11 +47,11 @@
                 <div class="col-md-6">
                     <label class="form-label" for="site_logo_size">{{ _('Logo height (px)') }}</label>
                     <input type="number" name="site_logo_size" id="site_logo_size" class="form-control"
-                           value="{{ setting('site_logo_size', '40') }}" min="16" max="200">
+                           value="{{ setting('site_logo_size', defaults.site_logo_size) }}" min="16" max="200">
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="site_breadcrumbs">{{ _('Breadcrumbs') }}</label>
-                    {% set bc = setting('site_breadcrumbs', config.get('SITE_BREADCRUMBS', 'deep')) %}
+                    {% set bc = setting('site_breadcrumbs', defaults.site_breadcrumbs) %}
                     <select name="site_breadcrumbs" id="site_breadcrumbs" class="form-select">
                         <option value="deep" {{ 'selected' if bc == 'deep' }}>{{ _('Only on deeper pages') }}</option>
                         <option value="all" {{ 'selected' if bc == 'all' }}>{{ _('On every page') }}</option>
@@ -63,7 +65,7 @@
 
     <div class="card mb-4">
         <div class="card-header">
-            <h2 class="h5 mb-0">{{ _('Error page') }}</h2>
+            <h2 class="h3 mb-0">{{ _('Error page') }}</h2>
         </div>
         <div class="card-body">
             <div class="mb-3">
@@ -87,33 +89,33 @@
 
     <div class="card mb-4">
         <div class="card-header">
-            <h2 class="h5 mb-0">{{ _('Colors') }}</h2>
+            <h2 class="h3 mb-0">{{ _('Colors') }}</h2>
         </div>
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-4 col-sm-6">
                     <label class="form-label" for="brand_primary">{{ _('Primary') }}</label>
-                    <input type="color" name="brand_primary" id="brand_primary" class="form-control form-control-color" value="{{ setting('brand_primary', theme_tokens['primary']) }}">
+                    <input type="color" name="brand_primary" id="brand_primary" class="form-control form-control-color" value="{{ setting('brand_primary', defaults.brand_primary) }}">
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <label class="form-label" for="brand_accent">{{ _('Accent') }}</label>
-                    <input type="color" name="brand_accent" id="brand_accent" class="form-control form-control-color" value="{{ setting('brand_accent', theme_tokens['accent']) }}">
+                    <input type="color" name="brand_accent" id="brand_accent" class="form-control form-control-color" value="{{ setting('brand_accent', defaults.brand_accent) }}">
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <label class="form-label" for="brand_bg">{{ _('Background') }}</label>
-                    <input type="color" name="brand_bg" id="brand_bg" class="form-control form-control-color" value="{{ setting('brand_bg', theme_tokens['bg']) }}">
+                    <input type="color" name="brand_bg" id="brand_bg" class="form-control form-control-color" value="{{ setting('brand_bg', defaults.brand_bg) }}">
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <label class="form-label" for="brand_surface">{{ _('Surface') }}</label>
-                    <input type="color" name="brand_surface" id="brand_surface" class="form-control form-control-color" value="{{ setting('brand_surface', theme_tokens['surface']) }}">
+                    <input type="color" name="brand_surface" id="brand_surface" class="form-control form-control-color" value="{{ setting('brand_surface', defaults.brand_surface) }}">
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <label class="form-label" for="brand_text">{{ _('Text') }}</label>
-                    <input type="color" name="brand_text" id="brand_text" class="form-control form-control-color" value="{{ setting('brand_text', theme_tokens['text']) }}">
+                    <input type="color" name="brand_text" id="brand_text" class="form-control form-control-color" value="{{ setting('brand_text', defaults.brand_text) }}">
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <label class="form-label" for="brand_heading">{{ _('Heading') }}</label>
-                    <input type="color" name="brand_heading" id="brand_heading" class="form-control form-control-color" value="{{ setting('brand_heading', theme_tokens['heading']) }}">
+                    <input type="color" name="brand_heading" id="brand_heading" class="form-control form-control-color" value="{{ setting('brand_heading', defaults.brand_heading) }}">
                 </div>
             </div>
         </div>

@@ -229,6 +229,10 @@ msgstr ""
 msgid "Label"
 msgstr ""
 
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html
+msgid "Address"
+msgstr ""
+
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:38
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:60
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:86

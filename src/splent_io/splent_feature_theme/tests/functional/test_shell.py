@@ -23,10 +23,12 @@ TRAIL = [
     {"label": "Tema 1", "url": None},
 ]
 
-# A page the way features really build one: the title block carries the page
-# name plus the site suffix, which the automatic trail must strip back off.
+# A page the way older features build one: the title block carries the page
+# name plus a hand-written site suffix, which the automatic trail must strip
+# back off. Pages written now name only themselves (see the title tests below).
 TITLED_PAGE = (
-    '{% extends "public_base.html" %}{% block title %}Tema 1 — EGC Wiki{% endblock %}'
+    '{% extends "public_base.html" %}'
+    "{% block title %}Tema 1 — {{ site.name }}{% endblock %}"
 )
 
 
@@ -129,7 +131,7 @@ def test_default_mode_draws_home_section_and_page_on_a_deep_page(
     assert '<a class="breadcrumb-link" href="/">' in html
     assert '<a class="breadcrumb-link" href="/library">Library</a>' in html
     assert '<span class="breadcrumb-current" aria-current="page">Tema 1</span>' in html
-    assert "Wiki" not in _trail_text(html)
+    assert "—" not in _trail_text(html)
 
 
 def test_intermediate_segments_render_as_prettified_text(test_app, library_nav_item):
@@ -186,3 +188,64 @@ def test_an_explicit_trail_wins_over_the_automatic_one(
     assert _trail_text(html) == ["Courses", "EGC", "Tema", "1"]
     trail = html.split('<ol class="breadcrumb-trail">', 1)[1].split("</ol>", 1)[0]
     assert 'href="/library"' not in trail
+
+
+# --- the one title format ---------------------------------------------------
+
+
+def _title_of(html):
+    return re.search(r"<title>(.*?)</title>", html, re.S).group(1).strip()
+
+
+def _site_of(html):
+    return re.search(r'<meta property="og:site_name" content="([^"]*)"', html).group(1)
+
+
+def test_a_page_that_names_itself_gets_the_site_name_after_it(test_app):
+    with test_app.test_request_context("/library/tema-1"):
+        html = render_template_string(
+            '{% extends "public_base.html" %}{% block title %}Tema 1{% endblock %}'
+        )
+
+    site = _site_of(html)
+    assert _title_of(html) == f"Tema 1 · {site}"
+    assert f'<meta property="og:title" content="Tema 1 · {site}">' in html
+
+
+def test_a_hand_written_suffix_is_not_doubled(test_app):
+    """Older pages still add the site themselves, with any separator."""
+    with test_app.test_request_context("/library/tema-1"):
+        html = render_template_string(TITLED_PAGE)
+
+    site = _site_of(html)
+    assert _title_of(html) == f"Tema 1 · {site}"
+    assert _title_of(html).count(site) == 1
+
+
+def test_a_page_with_no_title_is_titled_by_the_site(test_app):
+    with test_app.test_request_context("/"):
+        html = render_template("public_base.html")
+
+    assert _title_of(html) == _site_of(html)
+
+
+def test_the_trail_names_an_inner_address_the_way_the_nav_does(
+    test_app, breadcrumbs_mode
+):
+    """/library/guides is "Study guides" in the nav, not "Guides"."""
+    nav_registry.register_nav_item("library", "Library", "/library", order=10)
+    nav_registry.register_nav_item(
+        "library_guides", "Study guides", "/library/guides", order=11
+    )
+    breadcrumbs_mode("deep")
+    try:
+        with test_app.test_request_context("/library/guides/tema-1"):
+            html = render_template_string(
+                '{% extends "public_base.html" %}{% block title %}Tema 1{% endblock %}'
+            )
+    finally:
+        nav_registry._nav_items.pop("library", None)
+        nav_registry._nav_items.pop("library_guides", None)
+
+    assert '<a class="breadcrumb-link" href="/library/guides">Study guides</a>' in html
+    assert _trail_text(html)[-2:] == ["Tema", "1"]

@@ -8,12 +8,16 @@
     {# The title block is rendered ONCE into page_title (a set-block capture,
        verified to honour child overrides and super() on this Jinja version),
        so <title> and og:title always agree without re-rendering the block.
-       The description cascades from the page (meta_description, with the
-       older page_description spelling kept working) to the product's tagline,
-       and is omitted entirely when neither provides one. #}
+       A page names only itself there, and site_title() writes the one format
+       every public page shares, the page's name then the site name. A suffix
+       an older page still adds by hand is recognised and never doubled (see
+       titles.py). The description cascades from the page (meta_description,
+       with the older page_description spelling kept working) to the
+       product's tagline, and is omitted entirely when neither provides one. #}
     {% set page_title %}{% block title %}{{ site.name }}{% endblock %}{% endset %}
+    {% set document_title = site_title(page_title | trim) %}
     {% set meta_desc = meta_description | default(page_description, true) | default(site.tagline, true) %}
-    <title>{{ page_title | trim }}</title>
+    <title>{{ document_title }}</title>
     {% if meta_desc %}<meta name="description" content="{{ meta_desc }}">{% endif %}
     {# A page that sets noindex (the 404 does) is not one a crawler should
        keep or a reader be led to: it tells robots so, links no canonical,
@@ -22,7 +26,7 @@
     {% if noindex %}<meta name="robots" content="noindex, nofollow">{% else %}<link rel="canonical" href="{{ request.base_url }}">{% endif %}
 
     <meta property="og:site_name" content="{{ site.name }}">
-    <meta property="og:title" content="{{ page_title | trim }}">
+    <meta property="og:title" content="{{ document_title }}">
     {% if meta_desc %}<meta property="og:description" content="{{ meta_desc }}">{% endif %}
     {# Same rule as the canonical above: an address that leads nowhere is not
        one to hand a crawler or a preview card. It also keeps every 404 byte
@@ -77,7 +81,7 @@
                 <span></span><span></span><span></span>
             </button>
             <nav class="site-nav" id="site-nav" aria-label="{{ _('Main navigation') }}">
-                {% for item in site.nav %}{% set h = item.href.rstrip('/') %}{% set on = (request.path == h) or (h == '' and request.path == '/') or (h != '' and request.path.startswith(h + '/')) %}{% if item.children %}<div class="site-nav__group{% if on %} is-active{% endif %}"><a href="{{ item.href }}"{% if on %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a><button class="site-nav__caret" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{{ item.label }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><ul class="site-nav__menu">{% for child in item.children %}<li><a href="{{ child.href }}"{% if child.current %} class="is-current"{% endif %}>{{ child.label }}</a></li>{% endfor %}</ul></div>{% else %}<a href="{{ item.href }}"{% if on %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a>{% endif %}{% endfor %}
+                {% set nav_best = namespace(length=-1, index=0) %}{% for item in site.nav %}{% set h = item.href.rstrip('/') %}{% if (request.path == h) or (h == '' and request.path == '/') or (h != '' and request.path.startswith(h + '/')) %}{% if h | length > nav_best.length %}{% set nav_best.length = h | length %}{% set nav_best.index = loop.index %}{% endif %}{% endif %}{% endfor %}{% for item in site.nav %}{% set h = item.href.rstrip('/') %}{% set on = loop.index == nav_best.index %}{% if item.children %}<div class="site-nav__group{% if on %} is-active{% endif %}"><a href="{{ item.href }}"{% if on %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a><button class="site-nav__caret" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{{ item.label }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><ul class="site-nav__menu">{% for child in item.children %}<li><a href="{{ child.href }}"{% if child.current %} class="is-current"{% endif %}>{{ child.label }}</a></li>{% endfor %}</ul></div>{% else %}<a href="{{ item.href }}"{% if on %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a>{% endif %}{% endfor %}
                 {% for hook in get_template_hooks("layout.nav") %}{{ hook() | safe }}{% endfor %}
                 {% if site.locales and site.locales | length > 1 %}
                 <span class="lang-switch">
@@ -95,22 +99,45 @@
     </header>
 
     {# Any page can hand the shell a trail of {label, url} entries as
-       `breadcrumb`; that explicit trail always wins. Every other page gets
-       a trail derived from the URL and its title, governed by the
-       site_breadcrumbs appearance setting (deep / all / off) — and no
-       markup at all when the mode hides it. See blocks/breadcrumb.html and
-       the module docstrings of hooks.py and breadcrumbs.py. #}
+       `breadcrumb`, and that explicit trail always wins. Every other page
+       gets a trail derived from the URL, the nav and the page's name,
+       governed by the site_breadcrumbs appearance setting (deep, all or
+       off), and no markup at all when the mode hides it. See
+       blocks/breadcrumb.html and the module docstrings of hooks.py and
+       breadcrumbs.py. #}
     {%- if breadcrumb %}{{ render_block('breadcrumb', breadcrumb=breadcrumb) }}
     {%- elif not noindex %}
     {%- set auto_trail = auto_breadcrumb(page_title | trim, setting('site_breadcrumbs', config.get('SITE_BREADCRUMBS', 'deep'))) %}
     {%- if auto_trail %}{{ render_block('breadcrumb', breadcrumb=auto_trail) }}{% endif %}
     {%- endif %}
 
+    {# Messages a feature flashed before sending the reader here, such as a
+       signup that ends on the home page or a form that redirects after
+       saving. The page content is rendered first, into page_content, so a
+       message the page already shows in a box of its own (a contact form,
+       a login page) is not shown twice. The shell shows the rest under the
+       header. An error is announced at once (role alert), anything else
+       politely (role status). The content block stays defined here, so
+       pages that extend this layout keep working as before. #}
+    {%- set page_content %}{% block content %}{% endblock %}{% endset %}
+    {%- set flashes = namespace(shown=[]) %}
+    {%- for category, message in get_flashed_messages(with_categories=true) %}
+    {%- if not page_shows_flash(page_content, message) %}{% set flashes.shown = flashes.shown + [(category, message)] %}{% endif %}
+    {%- endfor %}
+    {%- if flashes.shown %}
+    <div class="container site-flashes">
+        {%- for category, message in flashes.shown %}
+        {%- set kind = 'danger' if category in ('danger', 'error') else (category if category in ('success', 'warning', 'info') else 'info') %}
+        <div class="alert alert-{{ kind }}" role="{{ 'alert' if kind == 'danger' else 'status' }}">{{ message }}</div>
+        {%- endfor %}
+    </div>
+    {%- endif %}
+
     {% for hook in get_template_hooks("layout.hero") %}{{ hook() | safe }}{% endfor %}
     {% block hero %}{% endblock %}
 
     <main class="site-main">
-        {% block content %}{% endblock %}
+        {{ page_content }}
     </main>
 
     <footer class="site-footer">

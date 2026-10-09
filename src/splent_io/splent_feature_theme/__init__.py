@@ -122,15 +122,34 @@ def inject_context_vars(app):
 
     # {{ auto_breadcrumb(page_title, mode) }} — the derived trail for the
     # current request, or None when the mode hides it there. Bound to the
-    # composed nav above, so a menu rename in the admin renames the section
-    # crumb too. The shell calls it only when the page passed no explicit
+    # composed nav above, so a menu rename in the admin renames the crumbs
+    # too. The shell calls it only when the page passed no explicit
     # `breadcrumb`; that one always wins.
     from splent_io.splent_feature_theme.breadcrumbs import build_trail
+    from splent_io.splent_feature_theme.titles import document_title
+
+    # Other spellings of the site an older page may have suffixed its title
+    # with by hand: SITE_NAME from the config (the admin may have renamed the
+    # site since) and the product's folder name ({{ SPLENT_APP }}).
+    site_aliases = [
+        a for a in (app.config.get("SITE_NAME"), os.getenv("SPLENT_APP")) if a
+    ]
 
     def auto_breadcrumb(page_title, mode="deep"):
         from flask import request
 
-        return build_trail(request.path, page_title, nav, mode)
+        return build_trail(
+            request.path,
+            page_title,
+            nav,
+            mode,
+            site_names=[site["name"], *site_aliases],
+        )
+
+    # {{ site_title(page_title) }} — the shell's one title format, the page's
+    # name then the site name (see titles.py). Pages name only themselves.
+    def site_title(page_title):
+        return document_title(page_title, site["name"], site_aliases)
 
     site = {
         "name": _s(
@@ -174,10 +193,14 @@ def inject_context_vars(app):
     except Exception:
         site["locale"] = app.config.get("BABEL_DEFAULT_LOCALE", "en")
     site["locales"] = app.config.get("BABEL_SUPPORTED_LOCALES", ["en"])
+    from splent_io.splent_feature_theme.flashes import page_shows_flash
+
     return {
         "theme_tokens": tokens,
         "theme_tokens_css": tokens_to_css(tokens),
         "render_block": _make_render_block(),
         "auto_breadcrumb": auto_breadcrumb,
+        "site_title": site_title,
+        "page_shows_flash": page_shows_flash,
         "site": site,
     }

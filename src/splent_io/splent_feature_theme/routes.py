@@ -14,31 +14,20 @@ from flask import (
 from flask_babel import gettext as _
 
 from splent_io.splent_feature_theme import theme_bp
+
+# The Appearance editor's fields and what a Save keeps of them, see
+# appearance.py. APPEARANCE_FIELDS stays importable from here.
+from splent_io.splent_feature_theme.appearance import (
+    APPEARANCE_FIELDS,  # noqa: F401
+    appearance_changes,
+    appearance_defaults,
+)
 from splent_framework.decorators.decorators import role_required
 from splent_framework.services.service_locator import service_proxy
 
 # Appearance and menus are the public face of the site, so editing them is
 # for administrators, not for every account that can sign in.
 PANEL_ROLES = ("admin",)
-
-# Setting keys edited by the Appearance editor (the Customizer analogue).
-APPEARANCE_FIELDS = [
-    "site_name",
-    "site_tagline",
-    "site_logo",
-    "site_brand_mode",
-    "site_logo_size",
-    "site_breadcrumbs",
-    "site_404_title",
-    "site_404_text",
-    "site_404_cta",
-    "brand_primary",
-    "brand_accent",
-    "brand_bg",
-    "brand_surface",
-    "brand_text",
-    "brand_heading",
-]
 
 
 @theme_bp.route("/robots.txt", methods=["GET"])
@@ -98,13 +87,19 @@ def admin_appearance():
     persisting them via SettingsService. The theme reads these keys back, so
     changes apply immediately on the next render.
     """
+    defaults = appearance_defaults(current_app)
     if request.method == "POST":
-        values = {field: request.form.get(field, "") for field in APPEARANCE_FIELDS}
-        service_proxy("SettingsService").set_many(values)
+        # Only what the admin changed becomes an override. A field posted
+        # as the product or skin has it writes nothing, so a later skin
+        # release still shows; see appearance.py.
+        settings = service_proxy("SettingsService")
+        changes = appearance_changes(request.form, defaults, settings.all_dict())
+        if changes:
+            settings.set_many(changes)
         flash(_("Appearance updated."), "success")
         return redirect(url_for("theme.admin_appearance"))
 
-    return render_template("theme/admin/appearance.html")
+    return render_template("theme/admin/appearance.html", defaults=defaults)
 
 
 @theme_bp.route("/admin/menus", methods=["GET", "POST"])

@@ -43,15 +43,26 @@ _CSS_VAR = {
 }
 
 
+def base_tokens(app) -> dict:
+    """The tokens the product and its skin set, before the admin panel.
+
+    ``app.config['THEME_TOKENS']`` (product/skin) over DEFAULT_TOKENS. The
+    Appearance editor compares against these to tell a colour the admin
+    chose from one the skin already had.
+    """
+    tokens = dict(DEFAULT_TOKENS)
+    overrides = (app.config.get("THEME_TOKENS") if app is not None else None) or {}
+    tokens.update({k: v for k, v in overrides.items() if v is not None})
+    return tokens
+
+
 def get_tokens(app) -> dict:
     """Merge runtime settings over product/skin overrides over defaults.
 
     Order (highest wins): admin Appearance settings (``brand_*``) >
     ``app.config['THEME_TOKENS']`` (product/skin) > DEFAULT_TOKENS.
     """
-    tokens = dict(DEFAULT_TOKENS)
-    overrides = (app.config.get("THEME_TOKENS") if app is not None else None) or {}
-    tokens.update({k: v for k, v in overrides.items() if v is not None})
+    tokens = base_tokens(app)
     # Runtime overrides from the settings store (admin-editable Appearance).
     try:
         from splent_framework.services.service_locator import service_proxy

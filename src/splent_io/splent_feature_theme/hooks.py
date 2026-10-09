@@ -14,9 +14,16 @@ The theme registers nothing into the public slots by default — products and
 content features compose the page. Skins refine the theme by overriding tokens
 (THEME_TOKENS) and, if needed, block templates via [tool.splent.refinement].
 
+Page titles are not a hook either. A page names only itself in its title
+block, `{% block title %}{{ _("Product lines") }}{% endblock %}`, and the
+shell writes "Product lines · Site name" into <title> and og:title, the one
+format every public page shares (see titles.py). A suffix an older page
+still writes by hand is recognised and never doubled.
+
 Breadcrumbs are not a hook. The shell draws one under the header on its own:
-Home, then the section whose nav entry matches the first path segment (so
-the admin's Menus edits are honoured), then the page title. The Appearance
+Home, then every level of the address, named by the nav entry that points
+at it when there is one (so the admin's Menus edits are honoured) and by the
+segment itself otherwise, then the page's name. The Appearance
 setting `site_breadcrumbs` governs where — "deep" (default) only on pages
 two levels down or more, "all" on every page except the home, "off" never
 (see breadcrumbs.py). A page that needs a richer trail — deeper hierarchies,
@@ -46,17 +53,36 @@ does not read them out, truncation instead of a trail that wraps onto three
 lines, and the colours of whichever skin the product installed.
 
 In the admin shell, the theme contributes the "Appearance" editor (the
-WordPress Customizer analogue) to the authenticated sidebar.
+WordPress Customizer analogue) to the authenticated sidebar, and only for
+the accounts the editors let in.
 """
 
 from flask import request, url_for
 from flask_babel import gettext as _
+from flask_login import current_user
 
 from splent_framework.hooks.template_hooks import register_template_hook
+from splent_io.splent_feature_theme.routes import PANEL_ROLES
+
+
+def _may_open_the_editors() -> bool:
+    """Whether the signed-in account gets past the editors' gate.
+
+    The same three questions ``role_required(*PANEL_ROLES)`` asks, so the
+    sidebar never offers a door that answers 403: plain users and staff used
+    to see both entries and be refused on click.
+    """
+    return bool(
+        getattr(current_user, "is_authenticated", False)
+        and getattr(current_user, "active", False)
+        and getattr(current_user, "role", None) in PANEL_ROLES
+    )
 
 
 def appearance_admin_link():
     """Sidebar entry for the Appearance editor (the WP Customizer analogue)."""
+    if not _may_open_the_editors():
+        return ""
     active = (
         "active"
         if request.endpoint and request.endpoint == "theme.admin_appearance"
@@ -74,6 +100,8 @@ def appearance_admin_link():
 
 def menus_admin_link():
     """Sidebar entry for the Menus editor (composes the nav from features)."""
+    if not _may_open_the_editors():
+        return ""
     active = (
         "active" if request.endpoint and request.endpoint == "theme.admin_menus" else ""
     )

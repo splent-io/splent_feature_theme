@@ -101,7 +101,10 @@ def test_a_missing_page_links_only_assets_the_product_ships(test_client, test_ap
     folder = test_app.static_folder or ""
     for line in html.splitlines():
         if 'rel="icon"' in line or 'rel="shortcut icon"' in line:
-            name = line.split('href="', 1)[1].split('"', 1)[0].split("/static/", 1)[1]
+            href = line.split('href="', 1)[1].split('"', 1)[0]
+            # The framework may version static URLs (?v=...) so a new
+            # release is fetched again; the file is the path before it.
+            name = href.split("/static/", 1)[1].split("?", 1)[0]
             assert os.path.exists(os.path.join(folder, name)), name
 
 

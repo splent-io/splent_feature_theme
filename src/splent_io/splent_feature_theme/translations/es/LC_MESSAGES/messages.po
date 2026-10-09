@@ -238,6 +238,10 @@ msgstr "personalizado"
 msgid "Label"
 msgstr "Etiqueta"
 
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html
+msgid "Address"
+msgstr "Dirección"
+
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:38
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:60
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:86

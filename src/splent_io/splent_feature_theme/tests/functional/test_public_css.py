@@ -66,3 +66,37 @@ def test_tables_scroll_in_their_own_box(prose_rules):
     assert table["display"] == "block"
     assert table["overflow-x"] == "auto"
     assert table["max-width"] == "100%"
+
+
+# --- the breadcrumb on a phone ---------------------------------------------
+
+
+def test_home_never_shrinks_to_an_ellipsis(prose_rules):
+    """At 390 px the trail read "Ho… > Configurat… > Configure sa…"."""
+    assert (
+        prose_rules(
+            ".breadcrumb-level:has(> .breadcrumb-link > .breadcrumb-home-icon)"
+        ).get("flex-shrink")
+        == "0"
+    )
+
+
+def test_the_current_page_gives_up_room_well_before_its_ancestors(prose_rules):
+    rules = prose_rules(".breadcrumb-level:last-child")
+
+    assert int(rules["flex-shrink"]) >= 10
+    assert rules.get("min-width", "0") not in ("0", "")
+
+
+def test_a_short_current_label_is_never_padded_out(prose_rules):
+    """A plain 'min-width: 4.5em' made 'auth' take 4.5em too, and so the
+    ancestors shrank sooner than they had to. The minimum is the smaller of
+    4.5em and the label itself: the label's own width is the basis, 4.5em is
+    its preferred width and the automatic minimum takes the smaller one.
+    (min(4.5em, max-content) is not valid CSS and would drop the minimum.)"""
+    rules = prose_rules(".breadcrumb-level:last-child")
+
+    assert rules["min-width"] == "auto"
+    assert rules["flex-basis"] == "content"
+    assert rules["width"] == "4.5em"
+    assert "max-content" not in rules["min-width"]
