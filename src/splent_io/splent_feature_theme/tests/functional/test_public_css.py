@@ -100,3 +100,36 @@ def test_a_short_current_label_is_never_padded_out(prose_rules):
     assert rules["flex-basis"] == "content"
     assert rules["width"] == "4.5em"
     assert "max-content" not in rules["min-width"]
+
+
+# --- the menu on a phone ----------------------------------------------------
+
+
+def test_the_open_menu_button_turns_into_an_x(prose_rules):
+    top = prose_rules('.site-nav-toggle[aria-expanded="true"] span:nth-child(1)')
+    middle = prose_rules('.site-nav-toggle[aria-expanded="true"] span:nth-child(2)')
+    bottom = prose_rules('.site-nav-toggle[aria-expanded="true"] span:nth-child(3)')
+    assert "rotate(45deg)" in top["transform"]
+    assert middle["opacity"] == "0"
+    assert "rotate(-45deg)" in bottom["transform"]
+
+
+@pytest.mark.parametrize(
+    "selector",
+    [
+        ".site-nav > a",
+        ".site-nav__group > a",
+        ".site-nav__menu li a",
+        ".lang-switch__opt",
+        ".site-footer-nav a",
+        ".site-social a",
+    ],
+)
+def test_menu_and_footer_links_are_thumb_sized(prose_rules, selector):
+    """The audit measured menu links 24px tall, EN and ES 34 by 29 and the
+    footer links 17px. 44px is what a thumb hits without aiming."""
+    assert prose_rules(selector).get("min-height") == "44px"
+
+
+def test_menu_rows_are_separated(prose_rules):
+    assert "solid" in prose_rules(".site-nav > * + *")["border-top"]
