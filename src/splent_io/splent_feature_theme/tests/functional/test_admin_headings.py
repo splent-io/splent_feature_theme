@@ -31,6 +31,7 @@ def _admin(test_client, test_app):
     return test_client
 
 
+@pytest.mark.usefixtures("in_english")
 @pytest.mark.parametrize(
     "path, heading", [("/admin/appearance", "Appearance"), ("/admin/menus", "Menus")]
 )
