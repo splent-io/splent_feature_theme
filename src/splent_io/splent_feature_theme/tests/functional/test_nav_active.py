@@ -49,13 +49,16 @@ def test_an_exact_match_wins(test_app, nested_nav_items):
 
 @pytest.fixture
 def twin_nav_items():
-    nav_registry.register_nav_item("events", "Events", "/events", order=10)
-    nav_registry.register_nav_item("agenda", "Agenda", "/events/", order=20)
+    # Keys of their own, so a product's real events entry is neither
+    # replaced by these nor dropped from the registry when they go.
+    nav_registry.register_nav_item("twin_events", "Events", "/events", order=10)
+    nav_registry.register_nav_item("twin_agenda", "Agenda", "/events/", order=20)
     yield
-    nav_registry._nav_items.pop("events", None)
-    nav_registry._nav_items.pop("agenda", None)
+    nav_registry._nav_items.pop("twin_events", None)
+    nav_registry._nav_items.pop("twin_agenda", None)
 
 
+@pytest.mark.usefixtures("in_english")
 def test_two_entries_with_the_same_address_light_only_the_first(
     test_app, twin_nav_items
 ):

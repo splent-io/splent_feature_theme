@@ -39,6 +39,7 @@ def footer_links_setting(test_app):
     _set_footer_setting(test_app, "")
 
 
+@pytest.mark.usefixtures("in_english")
 def test_footer_renders_the_stored_links_in_order(test_app, footer_links_setting):
     with test_app.test_request_context("/"):
         html = render_template("public_base.html")

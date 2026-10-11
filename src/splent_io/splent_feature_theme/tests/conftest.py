@@ -17,6 +17,9 @@ def in_english(test_app, test_client, monkeypatch):
         monkeypatch.setitem(
             test_app.config, "BABEL_SUPPORTED_LOCALES", [*supported, "en"]
         )
+    # A template rendered under test_request_context has no session to read,
+    # so the product's default language is English too while the test runs.
+    monkeypatch.setitem(test_app.config, "BABEL_DEFAULT_LOCALE", "en")
     with test_client.session_transaction() as session:
         session["locale"] = "en"
     return test_client
