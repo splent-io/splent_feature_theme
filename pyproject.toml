@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_theme"
-version = "0.13.4"
+version = "0.14.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -52,6 +52,7 @@ docker     = []
 [tool.splent.contract.requires]
 features = ["settings"]
 env_vars = ["SITE_BRAND_MODE", "SITE_BREADCRUMBS", "SITE_LOGO", "SITE_LOGO_SIZE", "SITE_NAME", "SITE_TAGLINE", "SPLENT_APP", "THEME_TOKENS"]
+config_keys = ["SITE_CTA", "SITE_EVENT", "SITE_GALLERY", "SITE_GALLERY_TITLE", "SITE_HERO_ACTIONS", "SITE_HERO_EYEBROW", "SITE_HIGHLIGHTS", "SITE_HIGHLIGHTS_TITLE", "SITE_NAV", "SITE_SOCIAL", "SITE_SPONSORS", "SITE_SPONSORS_TITLE"]
 signals  = []
 
 [tool.splent.contract.extensible]
