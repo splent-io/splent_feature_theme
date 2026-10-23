@@ -11,7 +11,9 @@ license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
-
+    # The editors' menu entries go through the framework's menu registry and
+    # their pages extend shell('app'), both in the framework since 1.20.0.
+    "splent_framework>=1.20.0",
 ]
 
 [tool.setuptools]
@@ -26,9 +28,10 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.11.0"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
-# Do not edit manually — re-run `splent feature:contract --write` to refresh.
-# Preserved across refreshes: description, category, tags, env,
-# requires.features_manual (dependencies invisible to static analysis)
+# Run `splent feature:contract --write` to refresh it from the source.
+# A refresh keeps description, category, tags, env,
+# requires.features_manual (dependencies invisible to static analysis),
+# requires.features_optional (what the scan infers is added to it)
 # and provides.routes_manual (routes built from configuration at
 # registration time, which have no literal path to find in source).
 [tool.splent.contract]
@@ -48,12 +51,12 @@ docker     = []
 
 [tool.splent.contract.requires]
 features = ["settings"]
-env_vars = ["SITE_BRAND_MODE", "SITE_BREADCRUMBS", "SITE_LOGO_SIZE", "SITE_NAME", "SITE_TAGLINE", "SPLENT_APP"]
+env_vars = ["SITE_BRAND_MODE", "SITE_BREADCRUMBS", "SITE_LOGO", "SITE_LOGO_SIZE", "SITE_NAME", "SITE_TAGLINE", "SPLENT_APP", "THEME_TOKENS"]
 signals  = []
 
 [tool.splent.contract.extensible]
 services  = []
-templates = ["blocks/breadcrumb.html", "blocks/hero.html", "errors/404.html", "errors/500.html", "public_base.html", "theme/admin/appearance.html", "theme/admin/menus.html", "theme/index.html"]
+templates = ["blocks/breadcrumb.html", "blocks/hero.html", "errors/404.html", "errors/500.html", "public_base.html", "theme/admin/appearance.html", "theme/admin/menus.html"]
 models    = []
 hooks     = ["layout.authenticated_sidebar", "layout.body_start", "layout.footer", "layout.head", "layout.hero", "layout.nav", "layout.nav.end", "layout.scripts"]
 routes    = true
@@ -69,6 +72,13 @@ SITE_TAGLINE = ""
 # and the logo height in pixels.
 SITE_BRAND_MODE = ""
 SITE_LOGO_SIZE = ""
+# The header logo, a path inside the product's static folder, like
+# "media/logos/logo.svg". Empty draws no logo.
+SITE_LOGO = ""
+# The palette and fonts over the theme's defaults, as a JSON object of token
+# name to CSS value, like '{"primary": "#287FB9", "font_url": ""}'. A value
+# that does not parse, or a token the theme does not have, stops the boot.
+THEME_TOKENS = ""
 # Where the automatic breadcrumb trail appears when the Appearance panel
 # says nothing: deep shows it only on pages two levels down or more, all
 # on every page except the home, off never.

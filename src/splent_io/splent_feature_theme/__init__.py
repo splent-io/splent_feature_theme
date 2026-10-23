@@ -40,6 +40,38 @@ def init_feature(app):
     from splent_io.splent_feature_theme.errors import register_error_pages
 
     register_error_pages(app)
+    _register_menu()
+
+
+def _register_menu():
+    """The editors' entries in the application shell's Administration section.
+
+    No roles here: each entry takes the ones role_required gives its screen
+    (routes.PANEL_ROLES), so the menu and the gate cannot disagree. The
+    layout.authenticated_sidebar hooks in hooks.py draw the same two entries
+    for the shells that still render slots; they stay for one minor while
+    the products move to the registry, and a shell draws one or the other,
+    never both.
+    """
+    from flask_babel import lazy_gettext as _l
+    from splent_framework.nav.menu_registry import register_menu_item
+
+    register_menu_item(
+        "theme_appearance",
+        _l("Appearance"),
+        endpoint="theme.admin_appearance",
+        icon="sliders",
+        section="admin",
+        order=40,
+    )
+    register_menu_item(
+        "theme_menus",
+        _l("Menus"),
+        endpoint="theme.admin_menus",
+        icon="menu",
+        section="admin",
+        order=50,
+    )
 
 
 def _make_render_block():

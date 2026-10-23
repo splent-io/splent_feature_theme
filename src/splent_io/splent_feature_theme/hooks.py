@@ -115,5 +115,8 @@ def menus_admin_link():
     )
 
 
+# The same two entries are in the menu registry (see _register_menu in
+# __init__.py). These hooks stay for one minor, for the shells that still
+# render the slot instead of the registry.
 register_template_hook("layout.authenticated_sidebar", appearance_admin_link)
 register_template_hook("layout.authenticated_sidebar", menus_admin_link)
