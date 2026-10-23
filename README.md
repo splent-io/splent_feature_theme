@@ -5,11 +5,11 @@ the design tokens it is drawn with, a library of composable blocks, and the
 Appearance and Menus editors of the admin panel.
 
 The theme never hardcodes a product name, palette or font. The product gives
-its identity through configuration, a skin feature or the product gives the
-palette through `THEME_TOKENS`, and the admin panel can change both at
-runtime. What this feature provides and requires is listed in the
-`[tool.splent.contract]` section of `pyproject.toml`, which
-`splent feature:contract --write` keeps in sync with the source.
+its identity through configuration, and its palette through `THEME_TOKENS` or
+a skin feature; the admin panel can change both at runtime. What this feature
+provides and requires is listed in the `[tool.splent.contract]` section of
+`pyproject.toml`, which `splent feature:contract --write` keeps in sync with
+the source.
 
 ## Menu entries
 
