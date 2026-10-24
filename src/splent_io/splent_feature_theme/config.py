@@ -16,6 +16,14 @@ The logo and the design tokens arrive the same way. A product could only set
 them from Python, in a config.py of its own; now they are two lines of
 [tool.splent.config], like the name. The panel still wins there too, for the
 logo and for the six colours it edits.
+
+[tool.splent.config_schema] in pyproject.toml declares each one's type. A
+framework that reads it (1.22.0 and later) resolves them itself right after
+inject_config, so every one is in app.config, at its default when nobody
+set it: no name, tagline or logo, both in the brand, a 40 px logo, the trail
+on deep pages and no tokens, which is what the shell falls back to when one
+is missing. A value of the wrong type stops the start there. An older one
+leaves them to this module, which sets only what the environment says.
 """
 
 import json

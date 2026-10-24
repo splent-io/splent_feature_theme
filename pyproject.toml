@@ -70,9 +70,9 @@ routes    = true
 SITE_NAME = ""
 SITE_TAGLINE = ""
 # Header brand when the Appearance panel says nothing: logo, text or both,
-# and the logo height in pixels.
-SITE_BRAND_MODE = ""
-SITE_LOGO_SIZE = ""
+# and the logo height in pixels, from 16 to 200.
+SITE_BRAND_MODE = "both"
+SITE_LOGO_SIZE = 40
 # The header logo, a path inside the product's static folder, like
 # "media/logos/logo.svg". Empty draws no logo.
 SITE_LOGO = ""
@@ -83,4 +83,21 @@ THEME_TOKENS = ""
 # Where the automatic breadcrumb trail appears when the Appearance panel
 # says nothing: deep shows it only on pages two levels down or more, all
 # on every page except the home, off never.
-SITE_BREADCRUMBS = ""
+SITE_BREADCRUMBS = "deep"
+
+# ── Parameters ────────────────────────────────────────────────────────────
+# The type and limits of each key above, which product:validate checks a
+# product's value against and the framework (1.22.0 and later) resolves at
+# boot: default < product < environment, a value of the wrong type stopping
+# the start instead of falling back to the default. An older framework
+# ignores it. runtime: the Appearance editor may change it, and what it
+# stores wins over the environment; derivation: the product decides it, and
+# an environment that changes it is drift.
+[tool.splent.config_schema]
+SITE_NAME = { type = "str", bind = "runtime", label = "Site name", help = "What the site calls itself in its header, the browser tab and the footer. Empty falls back to the package name." }
+SITE_TAGLINE = { type = "str", bind = "runtime", label = "Tagline", help = "The line under the site's name." }
+SITE_BRAND_MODE = { type = "enum", choices = ["both", "logo", "text"], bind = "runtime", label = "Header brand" }
+SITE_LOGO_SIZE = { type = "int", min = 16, max = 200, bind = "runtime", label = "Logo height (px)" }
+SITE_LOGO = { type = "str", bind = "runtime", label = "Logo", help = "A path inside the product's static folder, like media/logos/logo.svg. Empty draws no logo." }
+THEME_TOKENS = { type = "map", bind = "derivation", help = "The palette and fonts over the theme's defaults, token name to CSS value. A token the theme does not have stops the boot." }
+SITE_BREADCRUMBS = { type = "enum", choices = ["deep", "all", "off"], bind = "runtime", label = "Breadcrumbs" }
