@@ -106,10 +106,12 @@ def breadcrumbs_mode(test_app):
 
 
 def test_default_mode_hides_the_auto_trail_on_a_top_level_page(
-    test_app, library_nav_item
+    test_app, library_nav_item, breadcrumbs_mode
 ):
     """ "deep" is the default: one level down, a reader is not lost, so the
     shell emits no markup at all, exactly like a page that passes nothing."""
+    # The default whatever the product under test sets (uvlhub sets "all").
+    breadcrumbs_mode("")
     with test_app.test_request_context("/library"):
         html = render_template("public_base.html")
 
@@ -118,11 +120,12 @@ def test_default_mode_hides_the_auto_trail_on_a_top_level_page(
 
 
 def test_default_mode_draws_home_section_and_page_on_a_deep_page(
-    test_app, library_nav_item
+    test_app, library_nav_item, breadcrumbs_mode
 ):
     """Two levels down the trail appears on its own: Home links to /, the
     section crumb is the registered nav entry (so Menus edits are honoured),
     and the current page is the title block with its site suffix stripped."""
+    breadcrumbs_mode("")
     with test_app.test_request_context("/library/tema-1"):
         html = render_template_string(TITLED_PAGE)
 
