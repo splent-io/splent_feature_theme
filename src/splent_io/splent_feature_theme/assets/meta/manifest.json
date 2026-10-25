@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "feature": "splent_feature_theme",
+  "mode": "production",
+  "entries": {
+    "fonts": {
+      "type": "classic",
+      "js": [
+        "fonts.bundle.js"
+      ],
+      "css": [
+        "fonts.css"
+      ]
+    }
+  },
+  "files": {
+    "assets/inter-cyrillic-ext-wght-normal.b5cdd4765614e027c252.woff2": {
+      "size": 25960,
+      "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+      "sha384": "swBecAL27qLsDDPbdyf4m+eOb3hVqthbGOSWWsQAWGQRrC7Mv26pPhoNQD/pG+fc"
+    },
+    "assets/inter-cyrillic-wght-normal.49594fb515ba00213fc3.woff2": {
+      "size": 18748,
+      "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+      "sha384": "0TIui+vzWhVZMl7iUvLEvfLe0BvgafwfPJsBipXepNH7XIVkp1kGdXEZmLw5x82g"
+    },
+    "assets/inter-greek-ext-wght-normal.f4df85d151e5ee39bc2b.woff2": {
+      "size": 11232,
+      "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+      "sha384": "932mXjo6nQfddER8hP3Xid6Vo+B58AGIF2P8Budgaa2Sufgv0r1MA6Mktb9jLPbt"
+    },
+    "assets/inter-greek-wght-normal.4f908aee8194b11d9c35.woff2": {
+      "size": 18996,
+      "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+      "sha384": "JIq1RpVIyHblvpj3nIzOJN4M1Rpvmej5lX/2ofexSTmh6hYB7ir+QOlIf6IJUzqh"
+    },
+    "assets/inter-latin-ext-wght-normal.8bff79fbfaa8b8167a0b.woff2": {
+      "size": 85068,
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+      "sha384": "r0EoKgCx3XyQjhJdTJ6FDE+8mEZrV95dM7cWvqLDUVdqzM44cq76qdOaYiA3sebS"
+    },
+    "assets/inter-latin-wght-normal.4f2981d82860061bca3e.woff2": {
+      "size": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "sha384": "l0ql7Q1zqvX5klAVRwYjcMVCkCxg5dMTdghsIlC3pYkX6wwEHerh2bP/4yAao3Im"
+    },
+    "assets/inter-vietnamese-wght-normal.ab4bb8dcda024fe6eff2.woff2": {
+      "size": 10252,
+      "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+      "sha384": "Add/AMGDcvhLuCRrQsVxY4SzrdqLkUv2MC9f/lB3IYYM5dCHI0PdX2L2YQmKtcb0"
+    },
+    "assets/inter.LICENSE.txt": {
+      "size": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+      "sha384": "kj3ws+qnzjazxsLTzPAVaXquIFuyNRYVaSXX024NG79Z2vDskAWFDhnsJYazAo0C"
+    },
+    "fonts.bundle.js": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha384": "OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb"
+    },
+    "fonts.css": {
+      "size": 9792,
+      "sha256": "7ef7d33d58af7ed53f6ae2165382eac4a0c7d9a895d80800cd176e0544b48980",
+      "sha384": "2XlDewSr81R4bMatgrzxRLzRAJKu20wF9/ER8bTiSD0hRzcRZVrx3MOjSuUlwNun"
+    }
+  },
+  "bundled": [
+    {
+      "name": "@fontsource-variable/inter",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "origin": "feature"
+    },
+    {
+      "name": "webpack",
+      "version": "5.112.2",
+      "license": "MIT",
+      "origin": "toolchain"
+    }
+  ],
+  "peers": {},
+  "shell": {},
+  "provides": {},
+  "consumes": {},
+  "csp": {},
+  "globals": {},
+  "toolchain": {
+    "image": "splent-frontend:2512a81640b5a8ea",
+    "context": "2512a81640b5a8ea1c02ca5c7235e885155c374d80ab86a3b338b6f268a9bf8b",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "webpack": "5.112.2"
+  },
+  "lock_sha256": "a9d958050d83bd0bfaf8f9c911b07d1093e300ba25fb001bf6c6c5f8944d8aa0"
+}
