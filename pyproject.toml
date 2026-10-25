@@ -12,8 +12,9 @@ license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
     # The editors' menu entries go through the framework's menu registry and
-    # their pages extend shell('app'), both in the framework since 1.20.0.
-    "splent_framework>=1.20.0",
+    # their pages extend shell('app'), both in the framework since 1.20.0,
+    # and the public shell draws its face with feature_style, in 1.28.0.
+    "splent_framework>=1.28.0",
 ]
 
 [tool.setuptools]

@@ -49,8 +49,12 @@
     <link rel="{{ ic.rel }}" type="{{ ic.type }}"{% if ic.sizes %} sizes="{{ ic.sizes }}"{% endif %} href="{{ url_for('static', filename=ic.file) }}">
     {% endfor %}
 
-    {% if theme_tokens and theme_tokens.font_url %}
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {# The face of the tokens: Inter, which the theme serves itself, by
+       default (theme:inter); the stylesheet a product or its skin names in
+       font_url; or none when it is empty. #}
+    {% if theme_tokens and theme_tokens.font_url == "theme:inter" %}
+    {{ feature_style('theme', 'fonts') }}
+    {% elif theme_tokens and theme_tokens.font_url %}
     <link rel="stylesheet" href="{{ theme_tokens.font_url }}">
     {% endif %}
     <style id="brand-tokens">{{ theme_tokens_css | safe }}</style>

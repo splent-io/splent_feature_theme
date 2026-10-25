@@ -6,6 +6,11 @@ properties (``:root { --brand-* }``), so reskinning a product means changing
 tokens — not rewriting CSS. This is what replaces the old "one css and that's it".
 """
 
+#: The font_url that draws Inter as the theme serves it itself (assets/dist,
+#: from @fontsource-variable/inter, the files Google Fonts serves), the
+#: default: no page of the public shell asks another site for its face.
+SELF_HOSTED_INTER = "theme:inter"
+
 DEFAULT_TOKENS = {
     "primary": "#6366f1",
     "primary_contrast": "#ffffff",
@@ -21,7 +26,7 @@ DEFAULT_TOKENS = {
     "font_body": "'Inter', system-ui, sans-serif",
     "font_heading": "'Inter', system-ui, sans-serif",
     "font_display": "'Inter', system-ui, sans-serif",
-    "font_url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+    "font_url": SELF_HOSTED_INTER,
 }
 
 # token key -> CSS custom property name (font_url is not a CSS var)

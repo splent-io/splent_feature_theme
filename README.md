@@ -65,6 +65,15 @@ neutral defaults are `DEFAULT_TOKENS` in `tokens.py`: `primary`,
 `--brand-primary-contrast`). `font_url` is the exception: the address of a
 font stylesheet, not a variable.
 
+The default `font_url` is `theme:inter`: Inter, at the weights 400 to 700,
+served by the theme itself. `frontend/package.json` takes the font from
+npm (`@fontsource-variable/inter`, OFL-1.1), and the build writes the
+stylesheet of the `fonts` entry (`assets/css/inter.css`) and the font
+files, with the licence beside them (`assets/inter.LICENSE.txt`), into
+`assets/dist`. The rules and the files are the ones Google Fonts serves
+for `family=Inter:wght@400;500;600;700`, byte for byte, so the public
+shell looks the same and no page asks another site for its face.
+
 `get_tokens(app)` merges three sources, highest first:
 
 | Source | Which tokens | Wins when |
@@ -321,7 +330,9 @@ from `app.config` and have no schema.
 `THEME_TOKENS` takes the names of `DEFAULT_TOKENS` in `tokens.py` and goes
 over them, so a product writes only what it changes. An empty `font_url`
 loads no web font, and the fonts named in `font_body`, `font_heading` and
-`font_display` then come from the reader's system.
+`font_display` then come from the reader's system. Any other address is
+linked as it is: a skin that names a Google Fonts stylesheet loads it from
+there.
 
 ```toml
 # the product's pyproject.toml
