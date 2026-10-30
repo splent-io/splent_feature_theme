@@ -57,7 +57,7 @@
     {% elif theme_tokens and theme_tokens.font_url %}
     <link rel="stylesheet" href="{{ theme_tokens.font_url }}">
     {% endif %}
-    <style id="brand-tokens">{{ theme_tokens_css | safe }}</style>
+    <style id="brand-tokens" nonce="{{ csp_nonce() }}">{{ theme_tokens_css | safe }}</style>
     {# Feature stylesheets, declared via register_asset(); emitted in a
        deterministic, deduplicated order (theme base ~0, features ~100, skins ~200). #}
     {% for href in get_assets('css') %}<link rel="stylesheet" href="{{ href }}">
@@ -173,7 +173,7 @@
     {% for href in get_assets('js') %}<script src="{{ href }}" defer></script>
     {% endfor %}
     {% for hook in get_template_hooks("layout.scripts") %}{{ hook() | safe }}{% endfor %}
-    <script>
+    <script nonce="{{ csp_nonce() }}">
         /* Mobile nav: toggle the hamburger menu (and close on outside click). */
         document.addEventListener("click", function (e) {
             var nav = document.getElementById("site-nav");

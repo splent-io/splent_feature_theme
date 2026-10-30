@@ -3,7 +3,7 @@
 {% block title %}{{ _('Menus') }}{% endblock %}
 
 {% block content %}
-<style>
+<style nonce="{{ csp_nonce() }}">
   .nav-row--hidden { opacity: .55; }
   #nav-rows, #footer-rows { list-style: none; padding-left: 0; }
   /* One row per menu entry: its kind, what it says and where it goes, and
@@ -163,7 +163,7 @@
     </li>
 </template>
 
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     var list = document.getElementById('nav-rows');
     var tpl = document.getElementById('custom-row-tpl');

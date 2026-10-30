@@ -7,7 +7,7 @@
 {% block title %}{{ setting('site_404_title', _('Page not found')) }}{% endblock %}
 
 {% block head %}
-<style>
+<style nonce="{{ csp_nonce() }}">
     .error-page {
         max-width: 34rem;
         margin-inline: auto;
