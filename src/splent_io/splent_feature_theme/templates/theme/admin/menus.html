@@ -51,7 +51,7 @@
                 <input type="hidden" name="row_type" value="custom">
                 <input type="hidden" name="row_key" value="">
                 <input type="hidden" name="row_visible" class="row-visible" value="{{ '1' if row.visible else '0' }}">
-                <span class="badge bg-info-subtle text-info-emphasis border">{{ _('custom') }}</span>
+                <span class="badge text-bg-info">{{ _('custom') }}</span>
                 <div class="menu-row__main menu-row__inputs">
                     <input name="row_label" class="form-control form-control-sm menu-row__label" value="{{ row.label }}" placeholder="{{ _('Label') }}" aria-label="{{ _('Label') }}">
                     <input name="row_href" class="form-control form-control-sm" value="{{ row.href }}" placeholder="https://…" aria-label="{{ _('Address') }}">
@@ -72,7 +72,7 @@
                 <input type="hidden" name="row_href" value="{{ row.href }}">
                 <input type="hidden" name="row_visible" class="row-visible" value="{{ '1' if row.visible else '0' }}">
                 {% if row.missing %}
-                <span class="badge bg-danger-subtle text-danger-emphasis border" title="{{ _('This feature is no longer installed') }}">{{ _('not installed') }}</span>
+                <span class="badge text-bg-danger" title="{{ _('This feature is no longer installed') }}">{{ _('not installed') }}</span>
                 {% else %}
                 <span class="badge bg-light text-muted border">{{ _('feature') }}</span>
                 {% endif %}
@@ -132,7 +132,7 @@
             <input type="hidden" name="row_type" value="custom">
             <input type="hidden" name="row_key" value="">
             <input type="hidden" name="row_visible" class="row-visible" value="1">
-            <span class="badge bg-info-subtle text-info-emphasis border">{{ _('custom') }}</span>
+            <span class="badge text-bg-info">{{ _('custom') }}</span>
             <div class="menu-row__main menu-row__inputs">
                 <input name="row_label" class="form-control form-control-sm menu-row__label" value="" placeholder="{{ _('Label') }}" aria-label="{{ _('Label') }}">
                 <input name="row_href" class="form-control form-control-sm" value="" placeholder="https://…" aria-label="{{ _('Address') }}">
