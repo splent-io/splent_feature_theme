@@ -370,3 +370,8 @@ msgstr "Guardar menú"
 #~ msgid "Changes apply immediately."
 #~ msgstr "Los cambios se aplican al instante."
 
+msgid "Sponsors"
+msgstr "Patrocinadores"
+
+msgid "Gallery"
+msgstr "Galería"

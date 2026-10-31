@@ -122,6 +122,8 @@ def inject_context_vars(app):
     """
     import os
 
+    from flask_babel import lazy_gettext as _l
+
     try:
         from flask_babel import gettext as _translate
     except Exception:
@@ -200,8 +202,10 @@ def inject_context_vars(app):
         "hero_actions": app.config.get("SITE_HERO_ACTIONS", []),
         "highlights_title": app.config.get("SITE_HIGHLIGHTS_TITLE", ""),
         "highlights": app.config.get("SITE_HIGHLIGHTS", []),
-        "sponsors_title": app.config.get("SITE_SPONSORS_TITLE", "Patrocinadores"),
-        "gallery_title": app.config.get("SITE_GALLERY_TITLE", "Galería"),
+        # The product's words when it says some, else these in the page's
+        # language: a Spanish default greeted every English page.
+        "sponsors_title": app.config.get("SITE_SPONSORS_TITLE") or _l("Sponsors"),
+        "gallery_title": app.config.get("SITE_GALLERY_TITLE") or _l("Gallery"),
         "cta": app.config.get("SITE_CTA", {}),
     }
     # Open Graph image: opt-in by shipping static/og.png with the product.
