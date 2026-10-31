@@ -19,6 +19,9 @@ from splent_io.splent_feature_theme import theme_bp
 # appearance.py. APPEARANCE_FIELDS stays importable from here.
 from splent_io.splent_feature_theme.appearance import (
     APPEARANCE_FIELDS,  # noqa: F401
+    COLOUR_FIELDS,
+    READ_PAIRS,
+    contrast_problems,
     appearance_changes,
     appearance_defaults,
 )
@@ -97,9 +100,26 @@ def admin_appearance():
         if changes:
             settings.set_many(changes)
         flash(_("Appearance updated."), "success")
+        # Saved all the same, and said: a colour too faint to read is the
+        # admin's to fix, with the ratio in front of them (UXA-66).
+        in_force = {
+            field: request.form.get(field) or defaults.get(field)
+            for field in COLOUR_FIELDS
+        }
+        for what, ratio in contrast_problems(in_force):
+            flash(
+                _(
+                    "%(what)s has a contrast of %(ratio)s to 1. Text needs 4.5 to 1 at least to be read.",
+                    what=_(what),
+                    ratio=ratio,
+                ),
+                "warning",
+            )
         return redirect(url_for("theme.admin_appearance"))
 
-    return render_template("theme/admin/appearance.html", defaults=defaults)
+    return render_template(
+        "theme/admin/appearance.html", defaults=defaults, read_pairs=READ_PAIRS
+    )
 
 
 @theme_bp.route("/admin/menus", methods=["GET", "POST"])

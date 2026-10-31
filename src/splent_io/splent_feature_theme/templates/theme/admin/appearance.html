@@ -11,7 +11,7 @@
 
 {% with messages = get_flashed_messages(with_categories=true) %}
     {% for category, message in messages %}
-        <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} py-2">{{ message }}</div>
+        <div class="alert alert-{{ category if category in ('danger', 'warning', 'info') else 'success' }} py-2">{{ message }}</div>
     {% endfor %}
 {% endwith %}
 
@@ -25,7 +25,9 @@
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label" for="site_name">{{ _('Site name') }}</label>
-                    <input name="site_name" id="site_name" class="form-control" value="{{ setting('site_name', '') }}">
+                    <input name="site_name" id="site_name" class="form-control" value="{{ setting('site_name', '') }}"{% if site is defined and site.name %} placeholder="{{ site.name }}" aria-describedby="site_name_help"{% endif %}>
+                    {#- What the site is called while the field is empty (UXA-66). -#}
+                    {% if site is defined and site.name %}<div class="form-text" id="site_name_help">{{ _('Empty keeps the name the product gives, %(name)s.', name=site.name) }}</div>{% endif %}
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="site_tagline">{{ _('Tagline') }}</label>
@@ -119,10 +121,55 @@
                 </div>
             </div>
         </div>
-        <div class="card-footer d-flex justify-content-between align-items-center">
-            <span class="text-muted small">{{ _('Changes apply immediately.') }}</span>
+        {#- What a reader reads in these colours, with its contrast, which
+            the page works out again as a colour changes (UXA-66). -#}
+        <div class="card-body border-top">
+            <h3 class="h6">{{ _('Contrast') }}</h3>
+            <p class="small text-muted">{{ _('Text needs a contrast of 4.5 to 1 at least to be read. The colours are saved even when it is lower.') }}</p>
+            <ul class="list-unstyled small mb-0" id="appearance-contrast">
+                {% for front, back, what in read_pairs | default([]) %}
+                <li class="d-flex justify-content-between gap-3 py-1 border-bottom" data-front="{{ front }}" data-back="{{ back }}">
+                    <span>{{ _(what) }}</span>
+                    <span class="fw-semibold text-nowrap" data-ratio></span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="card-footer d-flex justify-content-end align-items-center">
             <button class="btn btn-primary" type="submit">{{ _('Save changes') }}</button>
         </div>
     </div>
 </form>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ csp_nonce() }}">
+(() => {
+    // The WCAG contrast of each pair the page lists, as the colours change.
+    const enough = {{ _('enough') | tojson }};
+    const tooLow = {{ _('too low') | tojson }};
+    const luminance = (hex) => {
+        const match = /^#([0-9a-f]{6})$/i.exec(hex || "");
+        if (!match) return null;
+        const channel = (i) => {
+            const c = parseInt(match[1].slice(i, i + 2), 16) / 255;
+            return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
+    };
+    const colour = (name) => (name.startsWith("#") ? name : document.getElementById(name)?.value);
+    const draw = () => document.querySelectorAll("#appearance-contrast [data-front]").forEach((row) => {
+        const one = luminance(colour(row.dataset.front));
+        const other = luminance(colour(row.dataset.back));
+        const out = row.querySelector("[data-ratio]");
+        if (one === null || other === null) { out.textContent = ""; return; }
+        const ratio = (Math.max(one, other) + 0.05) / (Math.min(one, other) + 0.05);
+        const ok = ratio >= 4.5;
+        out.textContent = `${ratio.toFixed(1)} : 1, ${ok ? enough : tooLow}`;
+        out.className = `fw-semibold text-nowrap ${ok ? "text-success-emphasis" : "text-danger-emphasis"}`;
+    });
+    document.querySelectorAll('input[type="color"]').forEach((input) => input.addEventListener("input", draw));
+    draw();
+})();
+</script>
 {% endblock %}

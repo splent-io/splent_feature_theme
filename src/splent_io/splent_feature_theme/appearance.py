@@ -105,3 +105,66 @@ def appearance_changes(posted, defaults: dict, stored: dict) -> dict:
             continue
         changes[field] = value
     return changes
+
+
+# ── Contrast (UXA-66) ─────────────────────────────────────────────────────────
+
+#: The least contrast text needs to be read (WCAG 2.2, 1.4.3, AA).
+MIN_TEXT_CONTRAST = 4.5
+
+
+def N_(message: str) -> str:
+    """Mark a message for the catalog; it is translated where it is shown."""
+    return message
+
+
+#: What a reader reads in these colours: (foreground, background, what it
+#: is). A field's name stands for its colour; "#ffffff" is the white the
+#: buttons write on the primary colour.
+READ_PAIRS = (
+    ("brand_text", "brand_bg", N_("Text on the background")),
+    ("brand_heading", "brand_bg", N_("Headings on the background")),
+    ("#ffffff", "brand_primary", N_("White on the primary colour, as on buttons")),
+    (
+        "brand_primary",
+        "brand_bg",
+        N_("The primary colour on the background, as links"),
+    ),
+    ("brand_text", "brand_surface", N_("Text on the surface, as in cards")),
+)
+
+
+def _luminance(colour: str) -> float | None:
+    text = _colour(colour)
+    if not (text.startswith("#") and len(text) == 7):
+        return None
+    try:
+        channels = [int(text[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    except ValueError:
+        return None
+    linear = [
+        c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels
+    ]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def contrast(foreground: str, background: str) -> float | None:
+    """The WCAG contrast ratio of two colours (1 to 21), or None for one
+    that is not a six-digit hex colour."""
+    one, other = _luminance(foreground), _luminance(background)
+    if one is None or other is None:
+        return None
+    light, dark = max(one, other), min(one, other)
+    return (light + 0.05) / (dark + 0.05)
+
+
+def contrast_problems(values: dict) -> list[tuple[str, float]]:
+    """The pairs of READ_PAIRS whose contrast is under MIN_TEXT_CONTRAST
+    with ``values`` (field -> colour), as (what, ratio rounded to one
+    decimal)."""
+    problems = []
+    for front, back, what in READ_PAIRS:
+        ratio = contrast(values.get(front, front), values.get(back, back))
+        if ratio is not None and ratio < MIN_TEXT_CONTRAST:
+            problems.append((what, round(ratio, 1)))
+    return problems
