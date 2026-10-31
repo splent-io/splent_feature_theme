@@ -141,14 +141,18 @@ def test_robots_txt_allows_everything(test_client):
     assert "Allow: /" in body
 
 
-def test_robots_sitemap_line_tracks_the_products_sitemap_endpoint(
-    test_client, test_app
-):
-    """The theme does not depend on courses: the Sitemap line exists exactly
-    when the derived product registered a courses.sitemap endpoint."""
+def test_robots_sitemap_line_tracks_the_products_sitemap(test_client, test_app):
+    """The theme depends on no feature with pages: the Sitemap line exists
+    exactly when one registered pages in the site's sitemap, or a courses of
+    before serves its own."""
+    from splent_framework.sitemap import has_sitemap
+
     body = test_client.get("/robots.txt").get_data(as_text=True)
 
-    if "courses.sitemap" in test_app.view_functions:
+    with test_app.app_context():
+        expected = has_sitemap() or "courses.sitemap" in test_app.view_functions
+    if expected:
         assert "Sitemap: http" in body
+        assert "/sitemap.xml" in body
     else:
         assert "Sitemap" not in body
