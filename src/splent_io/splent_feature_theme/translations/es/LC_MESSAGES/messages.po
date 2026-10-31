@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-16 16:02+0000\n"
+"POT-Creation-Date: 2026-10-31 02:05+0000\n"
 "PO-Revision-Date: 2026-08-10 10:00+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -18,60 +18,89 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_theme/breadcrumbs.py:38
-msgid "Home"
-msgstr "Inicio"
-
-#: src/splent_io/splent_feature_theme/hooks.py:69
+#: src/splent_io/splent_feature_theme/__init__.py:61
+#: src/splent_io/splent_feature_theme/hooks.py:95
 #: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:3
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:7
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:9
 msgid "Appearance"
 msgstr "Apariencia"
 
-#: src/splent_io/splent_feature_theme/hooks.py:84
+#: src/splent_io/splent_feature_theme/__init__.py:69
+#: src/splent_io/splent_feature_theme/hooks.py:112
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:3
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:12
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:31
 msgid "Menus"
 msgstr "Menús"
 
-#: src/splent_io/splent_feature_theme/routes.py:83
+#: src/splent_io/splent_feature_theme/appearance.py:124
+msgid "Text on the background"
+msgstr "Texto sobre el fondo"
+
+#: src/splent_io/splent_feature_theme/appearance.py:125
+msgid "Headings on the background"
+msgstr "Títulos sobre el fondo"
+
+#: src/splent_io/splent_feature_theme/appearance.py:126
+msgid "White on the primary colour, as on buttons"
+msgstr "Blanco sobre el color principal, como en los botones"
+
+#: src/splent_io/splent_feature_theme/appearance.py:130
+msgid "The primary colour on the background, as links"
+msgstr "El color principal sobre el fondo, como en los enlaces"
+
+#: src/splent_io/splent_feature_theme/appearance.py:132
+msgid "Text on the surface, as in cards"
+msgstr "Texto sobre la superficie, como en las tarjetas"
+
+#: src/splent_io/splent_feature_theme/breadcrumbs.py:62
+msgid "Home"
+msgstr "Inicio"
+
+#: src/splent_io/splent_feature_theme/routes.py:102
 msgid "Appearance updated."
 msgstr "Apariencia actualizada."
 
-#: src/splent_io/splent_feature_theme/routes.py:120
+#: src/splent_io/splent_feature_theme/routes.py:112
+#, python-format
+msgid ""
+"%(what)s has a contrast of %(ratio)s to 1. Text needs 4.5 to 1 at least "
+"to be read."
+msgstr "%(what)s tiene un contraste de %(ratio)s a 1. El texto necesita al menos 4,5 a 1 para leerse."
+
+#: src/splent_io/splent_feature_theme/routes.py:156
 msgid "Menu updated."
 msgstr "Menú actualizado."
 
-#: src/splent_io/splent_feature_theme/templates/public_base.html:52
+#: src/splent_io/splent_feature_theme/templates/public_base.html:71
 msgid "Close"
 msgstr "Cerrar"
 
-#: src/splent_io/splent_feature_theme/templates/public_base.html:52
+#: src/splent_io/splent_feature_theme/templates/public_base.html:71
 msgid "Previous"
 msgstr "Anterior"
 
-#: src/splent_io/splent_feature_theme/templates/public_base.html:52
+#: src/splent_io/splent_feature_theme/templates/public_base.html:71
 msgid "Next"
 msgstr "Siguiente"
 
-#: src/splent_io/splent_feature_theme/templates/public_base.html:53
+#: src/splent_io/splent_feature_theme/templates/public_base.html:72
 msgid "Start slideshow"
 msgstr "Iniciar pase de diapositivas"
 
-#: src/splent_io/splent_feature_theme/templates/public_base.html:53
+#: src/splent_io/splent_feature_theme/templates/public_base.html:72
 msgid "Pause slideshow"
 msgstr "Pausar pase de diapositivas"
 
-#: src/splent_io/splent_feature_theme/templates/public_base.html:65
+#: src/splent_io/splent_feature_theme/templates/public_base.html:84
 msgid "Menu"
 msgstr "Menú"
 
-#: src/splent_io/splent_feature_theme/templates/public_base.html:68
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:26
+#: src/splent_io/splent_feature_theme/templates/public_base.html:87
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:45
 msgid "Main navigation"
 msgstr "Navegación principal"
 
-#: src/splent_io/splent_feature_theme/templates/public_base.html:126
+#: src/splent_io/splent_feature_theme/templates/public_base.html:168
 msgid "Made with"
 msgstr "Hecho con"
 
@@ -79,250 +108,265 @@ msgstr "Hecho con"
 msgid "Breadcrumb"
 msgstr "Ruta de navegación"
 
-#: src/splent_io/splent_feature_theme/templates/errors/404.html:3
-#: src/splent_io/splent_feature_theme/templates/errors/404.html:41
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:72
+#: src/splent_io/splent_feature_theme/templates/errors/404.html:7
+#: src/splent_io/splent_feature_theme/templates/errors/404.html:45
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:76
 msgid "Page not found"
 msgstr "Página no encontrada"
 
-#: src/splent_io/splent_feature_theme/templates/errors/404.html:42
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:77
+#: src/splent_io/splent_feature_theme/templates/errors/404.html:46
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:81
 msgid "The page you are looking for does not exist or has moved."
 msgstr "La página que buscas no existe o se ha movido."
 
-#: src/splent_io/splent_feature_theme/templates/errors/404.html:43
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:82
+#: src/splent_io/splent_feature_theme/templates/errors/404.html:47
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:86
 msgid "Back to the home page"
 msgstr "Volver a la página de inicio"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:20
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:22
 msgid "Site"
 msgstr "Sitio"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:25
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:27
 msgid "Site name"
 msgstr "Nombre del sitio"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:29
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:30
+#, python-format
+msgid "Empty keeps the name the product gives, %(name)s."
+msgstr "Vacío mantiene el nombre que da el producto, %(name)s."
+
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:33
 msgid "Tagline"
 msgstr "Descripción corta"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:33
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:37
 msgid "Logo URL"
 msgstr "URL del logotipo"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:37
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:41
 msgid "Header brand"
 msgstr "Marca de la cabecera"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:40
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:44
 msgid "Logo + text"
 msgstr "Logotipo y texto"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:41
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:45
 msgid "Logo only"
 msgstr "Solo logotipo"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:42
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:46
 msgid "Text only"
 msgstr "Solo texto"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:46
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:50
 msgid "Logo height (px)"
 msgstr "Alto del logotipo (px)"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:51
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:55
 msgid "Breadcrumbs"
 msgstr "Ruta de navegación"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:54
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:58
 msgid "Only on deeper pages"
 msgstr "Solo en páginas interiores"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:55
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:59
 msgid "On every page"
 msgstr "En todas las páginas"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:56
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:60
 msgid "Never"
 msgstr "Nunca"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:58
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:62
 msgid ""
 "The trail under the header that shows where the reader is. Pages that "
 "bring their own trail keep it."
-msgstr ""
-"La ruta bajo la cabecera que muestra dónde está el lector. Las páginas "
-"que aportan su propia ruta la conservan."
+msgstr "La ruta bajo la cabecera que dice dónde está el lector. Las páginas que traen su propia ruta la mantienen."
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:66
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:70
 msgid "Error page"
 msgstr "Página de error"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:70
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:74
 msgid "Title"
 msgstr "Título"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:75
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:79
 msgid "Message"
 msgstr "Mensaje"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:80
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:84
 msgid "Button label"
 msgstr "Texto del botón"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:83
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:87
 msgid ""
 "What the page says when a reader lands on a missing address. Empty fields"
 " keep the translated defaults."
-msgstr ""
-"Lo que dice la página cuando alguien llega a una dirección inexistente. "
-"Los campos vacíos mantienen los textos traducidos por defecto."
+msgstr "Lo que dice la página cuando un lector llega a una dirección que no existe. Los campos vacíos mantienen los textos traducidos por defecto."
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:90
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:94
 msgid "Colors"
 msgstr "Colores"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:95
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:99
 msgid "Primary"
 msgstr "Primario"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:99
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:103
 msgid "Accent"
 msgstr "Acento"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:103
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:107
 msgid "Background"
 msgstr "Fondo"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:107
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:111
 msgid "Surface"
 msgstr "Superficie"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:111
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:115
 msgid "Text"
 msgstr "Texto"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:115
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:119
 msgid "Heading"
 msgstr "Encabezados"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:121
-msgid "Changes apply immediately."
-msgstr "Los cambios se aplican al instante."
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:127
+msgid "Contrast"
+msgstr "Contraste"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:122
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:128
+msgid ""
+"Text needs a contrast of 4.5 to 1 at least to be read. The colours are "
+"saved even when it is lower."
+msgstr "El texto necesita un contraste de al menos 4,5 a 1 para leerse. Los colores se guardan aunque sea menor."
+
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:139
 msgid "Save changes"
 msgstr "Guardar cambios"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:15
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:149
+msgid "enough"
+msgstr "suficiente"
+
+#: src/splent_io/splent_feature_theme/templates/theme/admin/appearance.html:150
+msgid "too low"
+msgstr "demasiado bajo"
+
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:33
 msgid ""
 "The main navigation is composed from the installed features, and each "
 "content feature contributes its page. Reorder, rename or hide them, and "
 "add custom external links. Changes apply immediately."
-msgstr ""
-"La navegación principal se compone de las funcionalidades instaladas, y "
-"cada funcionalidad de contenido aporta su página. Puedes reordenarlas, "
-"renombrarlas u ocultarlas, y añadir enlaces externos personalizados. Los "
-"cambios se aplican al instante."
+msgstr "La navegación principal se compone de las features instaladas, y cada feature de contenido aporta su página. Reordénalas, renómbralas u ocúltalas, y añade enlaces externos propios. Los cambios se aplican al momento."
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:35
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:106
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:54
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:135
 msgid "custom"
 msgstr "personalizado"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:36
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:84
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:107
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:120
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:56
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:80
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:110
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:137
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:154
 msgid "Label"
 msgstr "Etiqueta"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:57
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:111
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:138
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:155
 msgid "Address"
 msgstr "Dirección"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:38
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:60
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:86
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:109
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:122
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:84
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:114
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:141
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:158
 msgid "Move up"
 msgstr "Subir"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:39
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:61
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:87
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:110
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:123
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:85
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:115
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:142
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:159
 msgid "Move down"
 msgstr "Bajar"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:40
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:62
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:111
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:86
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:143
 msgid "Show or hide"
 msgstr "Mostrar u ocultar"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:40
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:62
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:111
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:133
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:86
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:143
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:170
 msgid "Hide"
 msgstr "Ocultar"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:40
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:62
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:134
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:86
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:171
 msgid "Show"
 msgstr "Mostrar"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:41
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:64
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:63
 #: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:88
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:112
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:124
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:116
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:144
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:160
 msgid "Remove"
 msgstr "Eliminar"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:52
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:75
 msgid "This feature is no longer installed"
 msgstr "Esta funcionalidad ya no está instalada"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:52
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:75
 msgid "not installed"
 msgstr "no instalada"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:54
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:77
 msgid "feature"
 msgstr "funcionalidad"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:58
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:81
 msgid "(unavailable)"
 msgstr "(no disponible)"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:73
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:98
 msgid "Add custom link"
 msgstr "Añadir enlace personalizado"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:76
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:101
 msgid "Footer links"
 msgstr "Enlaces del pie de página"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:78
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:103
 msgid ""
 "A row of plain links shown in the site footer, before the social links. A"
 " row is saved only with both a label and an address."
-msgstr ""
-"Una fila de enlaces sencillos que se muestra en el pie de página del "
-"sitio, antes de los enlaces sociales. Una fila solo se guarda con "
-"etiqueta y dirección."
+msgstr "Una fila de enlaces sencillos en el pie del sitio, antes de los enlaces sociales. Una fila solo se guarda con texto y dirección."
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:95
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:124
 msgid "Add footer link"
 msgstr "Añadir enlace al pie"
 
-#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:96
+#: src/splent_io/splent_feature_theme/templates/theme/admin/menus.html:125
 msgid "Save menu"
 msgstr "Guardar menú"
+
+#~ msgid "Changes apply immediately."
+#~ msgstr "Los cambios se aplican al instante."
 
