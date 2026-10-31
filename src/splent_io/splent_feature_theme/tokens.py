@@ -110,4 +110,7 @@ def tokens_to_css(tokens: dict) -> Markup:
         for k in _CSS_VAR
         if k in tokens and css_value_is_safe(tokens[k])
     ]
-    return Markup(":root {\n" + "\n".join(lines) + "\n}")
+    # Every value passed css_value_is_safe above.
+    return Markup(
+        ":root {\n" + "\n".join(lines) + "\n}"
+    )  # splent: allow markup-from-string

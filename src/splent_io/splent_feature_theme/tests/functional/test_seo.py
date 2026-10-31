@@ -156,3 +156,14 @@ def test_robots_sitemap_line_tracks_the_products_sitemap(test_client, test_app):
         assert "/sitemap.xml" in body
     else:
         assert "Sitemap" not in body
+
+
+def test_a_page_with_one_address_names_it(test_app):
+    """A dataset reached at /doi/<doi>/?tab=files is still /doi/<doi>/."""
+    html = _render(
+        test_app, "/doi/10.1/x/?tab=files", canonical_url="http://localhost/doi/10.1/x/"
+    )
+
+    assert html.count('rel="canonical"') == 1
+    assert '<link rel="canonical" href="http://localhost/doi/10.1/x/">' in html
+    assert '<meta property="og:url" content="http://localhost/doi/10.1/x/">' in html

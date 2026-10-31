@@ -26,11 +26,9 @@ from splent_io.splent_feature_theme.appearance import (
     appearance_defaults,
 )
 from splent_framework.decorators.decorators import role_required
+from splent_framework.roles import ADMIN_ROLES
 from splent_framework.services.service_locator import service_proxy
-
-# Appearance and menus are the public face of the site, so editing them is
-# for administrators, not for every account that can sign in.
-PANEL_ROLES = ("admin",)
+from splent_framework.urls import has_endpoint
 
 
 @theme_bp.route("/robots.txt", methods=["GET"])
@@ -44,9 +42,9 @@ def robots_txt():
     from splent_framework.sitemap import has_sitemap
 
     lines = ["User-agent: *", "Allow: /"]
-    if has_sitemap() and "splent_sitemap.sitemap" in current_app.view_functions:
+    if has_sitemap() and has_endpoint("splent_sitemap.sitemap"):
         lines.append("Sitemap: " + url_for("splent_sitemap.sitemap", _external=True))
-    elif "courses.sitemap" in current_app.view_functions:
+    elif has_endpoint("courses.sitemap"):
         lines.append("Sitemap: " + url_for("courses.sitemap", _external=True))
     return Response("\n".join(lines) + "\n", mimetype="text/plain")
 
@@ -85,7 +83,7 @@ def set_language(code):
 
 
 @theme_bp.route("/admin/appearance", methods=["GET", "POST"])
-@role_required(*PANEL_ROLES)
+@role_required(*ADMIN_ROLES)
 def admin_appearance():
     """The Appearance editor — the WordPress Customizer analogue.
 
@@ -126,7 +124,7 @@ def admin_appearance():
 
 
 @theme_bp.route("/admin/menus", methods=["GET", "POST"])
-@role_required(*PANEL_ROLES)
+@role_required(*ADMIN_ROLES)
 def admin_menus():
     """The Menus editor — composes the main nav from INSTALLED features.
 

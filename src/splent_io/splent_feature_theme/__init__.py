@@ -47,7 +47,7 @@ def _register_menu():
     """The editors' entries in the application shell's Administration section.
 
     No roles here: each entry takes the ones role_required gives its screen
-    (routes.PANEL_ROLES), so the menu and the gate cannot disagree. The
+    (splent_framework.roles.ADMIN_ROLES), so the menu and the gate cannot disagree. The
     layout.authenticated_sidebar hooks in hooks.py draw the same two entries
     for the shells that still render slots; they stay for one minor while
     the products move to the registry, and a shell draws one or the other,

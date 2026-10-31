@@ -1,6 +1,6 @@
 """Who sees the Appearance and Menus entries in the panel sidebar.
 
-The screens are for administrators (``routes.PANEL_ROLES``) and the links
+The screens are for administrators (``splent_framework.roles.ADMIN_ROLES``) and the links
 were drawn for every signed-in account. In the marketplace rehearsal a plain
 user and a staff member both saw them and got a 403 on click. The link and
 the gate now ask the same question.
@@ -64,7 +64,7 @@ def test_an_account_the_screen_refuses_does_not_see_it(
 
 
 def test_the_link_follows_the_roles_the_route_allows(app, monkeypatch):
-    monkeypatch.setattr(hooks, "PANEL_ROLES", ("admin", "editor"))
+    monkeypatch.setattr(hooks, "ADMIN_ROLES", ("admin", "editor"))
     monkeypatch.setattr(hooks, "current_user", _account("editor"))
     with app.test_request_context("/admin"):
         assert 'href="/admin/menus"' in hooks.menus_admin_link()
