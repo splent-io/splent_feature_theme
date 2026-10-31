@@ -13,7 +13,13 @@ from markupsafe import Markup
 #: The font_url that draws Inter as the theme serves it itself (assets/dist,
 #: from @fontsource-variable/inter, the files Google Fonts serves), the
 #: default: no page of the public shell asks another site for its face.
+#: It names theme's "fonts" entry.
 SELF_HOSTED_INTER = "theme:inter"
+
+#: A font_url that names a feature's build entry instead of an address,
+#: "<feature>:<entry>" (a skin's "skin_arcade:fonts"): the product serves
+#: that face itself, from the feature's bundle.
+_FEATURE_ENTRY = re.compile(r"^[a-z_]+:[a-z_]+$")
 
 DEFAULT_TOKENS = {
     "primary": "#6366f1",
@@ -50,6 +56,36 @@ _CSS_VAR = {
     "font_heading": "--brand-font-heading",
     "font_display": "--brand-font-display",
 }
+
+
+def font_entry(font_url) -> tuple[str, str] | None:
+    """The (feature, entry) whose stylesheet FONT_URL names, or None when it
+    is an address or empty. theme:inter is theme's own "fonts" entry."""
+    if font_url == SELF_HOSTED_INTER:
+        return "theme", "fonts"
+    if isinstance(font_url, str) and _FEATURE_ENTRY.match(font_url):
+        feature, entry = font_url.split(":")
+        return feature, entry
+    return None
+
+
+def font_stylesheet(tokens) -> Markup:
+    """What loads the face of TOKENS, for a page's <head>.
+
+    The stylesheet of a feature's build entry when font_url names one
+    (feature_style draws it, with the page's nonce), a <link> to font_url
+    when it is an address, and nothing when it is empty. A feature the
+    product does not have draws nothing, as feature_style does.
+    """
+    font_url = (tokens or {}).get("font_url")
+    if not font_url:
+        return Markup("")
+    named = font_entry(font_url)
+    if named is None:
+        return Markup('<link rel="stylesheet" href="{}">').format(font_url)
+    from splent_framework.assets.feature_assets import feature_style
+
+    return feature_style(*named)
 
 
 def base_tokens(app) -> dict:

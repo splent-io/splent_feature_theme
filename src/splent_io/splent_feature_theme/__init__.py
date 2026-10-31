@@ -1,5 +1,9 @@
 from splent_framework.blueprints.base_blueprint import create_blueprint
-from splent_io.splent_feature_theme.tokens import get_tokens, tokens_to_css
+from splent_io.splent_feature_theme.tokens import (
+    font_stylesheet,
+    get_tokens,
+    tokens_to_css,
+)
 
 theme_bp = create_blueprint(__name__)
 
@@ -234,6 +238,7 @@ def inject_context_vars(app):
     return {
         "theme_tokens": tokens,
         "theme_tokens_css": tokens_to_css(tokens),
+        "theme_font_stylesheet": font_stylesheet,
         "render_block": _make_render_block(),
         "auto_breadcrumb": auto_breadcrumb,
         "site_title": site_title,

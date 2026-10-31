@@ -53,13 +53,10 @@
     {% endfor %}
 
     {# The face of the tokens: Inter, which the theme serves itself, by
-       default (theme:inter); the stylesheet a product or its skin names in
-       font_url; or none when it is empty. #}
-    {% if theme_tokens and theme_tokens.font_url == "theme:inter" %}
-    {{ feature_style('theme', 'fonts') }}
-    {% elif theme_tokens and theme_tokens.font_url %}
-    <link rel="stylesheet" href="{{ theme_tokens.font_url }}">
-    {% endif %}
+       default (theme:inter); the bundle a skin builds, when font_url names
+       a feature's entry (skin_arcade:fonts); the stylesheet at font_url
+       when it is an address; or none when it is empty. #}
+    {{ theme_font_stylesheet(theme_tokens) }}
     <style id="brand-tokens" nonce="{{ csp_nonce() }}">{{ theme_tokens_css | safe }}</style>
     {# Feature stylesheets, declared via register_asset(); emitted in a
        deterministic, deduplicated order (theme base ~0, features ~100, skins ~200). #}
