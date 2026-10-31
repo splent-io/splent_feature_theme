@@ -6,6 +6,10 @@ properties (``:root { --brand-* }``), so reskinning a product means changing
 tokens — not rewriting CSS. This is what replaces the old "one css and that's it".
 """
 
+import re
+
+from markupsafe import Markup
+
 #: The font_url that draws Inter as the theme serves it itself (assets/dist,
 #: from @fontsource-variable/inter, the files Google Fonts serves), the
 #: default: no page of the public shell asks another site for its face.
@@ -82,7 +86,28 @@ def get_tokens(app) -> dict:
     return tokens
 
 
-def tokens_to_css(tokens: dict) -> str:
-    """Render tokens as a ``:root { --brand-*: … }`` declaration block."""
-    lines = [f"  {_CSS_VAR[k]}: {tokens[k]};" for k in _CSS_VAR if k in tokens]
-    return ":root {\n" + "\n".join(lines) + "\n}"
+#: What a token's value may not hold: anything that would end the
+#: declaration, the rule or the <style> element it is written into.
+_UNSAFE_IN_CSS = re.compile(r"[<>{};\\]|/\*|\*/|[\r\n]")
+
+
+def css_value_is_safe(value) -> bool:
+    """Whether ``value`` can be written as a CSS custom property's value
+    without leaving it (a colour, a length, a font list)."""
+    return isinstance(value, str | int | float) and not _UNSAFE_IN_CSS.search(
+        str(value)
+    )
+
+
+def tokens_to_css(tokens: dict) -> Markup:
+    """Render tokens as a ``:root { --brand-*: ... }`` declaration block.
+
+    Markup, for the page's <style>: a value that could leave its
+    declaration (one the admin panel stored, most likely) is left out, so
+    the block is safe whatever the tokens hold."""
+    lines = [
+        f"  {_CSS_VAR[k]}: {tokens[k]};"
+        for k in _CSS_VAR
+        if k in tokens and css_value_is_safe(tokens[k])
+    ]
+    return Markup(":root {\n" + "\n".join(lines) + "\n}")
