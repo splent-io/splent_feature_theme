@@ -137,9 +137,13 @@ def test_default_mode_draws_home_section_and_page_on_a_deep_page(
     assert "—" not in _trail_text(html)
 
 
-def test_intermediate_segments_render_as_prettified_text(test_app, library_nav_item):
+def test_intermediate_segments_render_as_prettified_text(
+    test_app, library_nav_item, breadcrumbs_mode
+):
     """A middle segment no nav entry claims is a level with no page of its
     own: text without a link, dashes to spaces, title case."""
+    # The default whatever the product under test sets (a portal may set "off").
+    breadcrumbs_mode("")
     with test_app.test_request_context("/library/study-guides/tema-1"):
         html = render_template_string(TITLED_PAGE)
 
