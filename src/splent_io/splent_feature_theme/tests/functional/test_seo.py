@@ -12,7 +12,7 @@ an HTTP one.
 
 from flask import render_template, render_template_string, url_for
 
-CHILD = '{% extends "public_base.html" %}{% block title %}Tema 1 · EGC{% endblock %}'
+CHILD = '{% extends "public_base.html" %}{% block title %}Tema 1 · SE101{% endblock %}'
 
 
 def _render(test_app, path="/", **context):
@@ -24,10 +24,10 @@ def _render(test_app, path="/", **context):
 
 
 def test_canonical_and_og_url_point_at_the_requested_url(test_app):
-    html = _render(test_app, "/courses/egc")
+    html = _render(test_app, "/courses/se101")
 
-    assert '<link rel="canonical" href="http://localhost/courses/egc">' in html
-    assert '<meta property="og:url" content="http://localhost/courses/egc">' in html
+    assert '<link rel="canonical" href="http://localhost/courses/se101">' in html
+    assert '<meta property="og:url" content="http://localhost/courses/se101">' in html
 
 
 def test_og_title_mirrors_the_title_block_of_the_page(test_app):
@@ -38,8 +38,8 @@ def test_og_title_mirrors_the_title_block_of_the_page(test_app):
         html = render_template_string(CHILD)
 
     site = html.split('<meta property="og:site_name" content="', 1)[1].split('"', 1)[0]
-    assert f"<title>Tema 1 · EGC · {site}</title>" in html
-    assert f'<meta property="og:title" content="Tema 1 · EGC · {site}">' in html
+    assert f"<title>Tema 1 · SE101 · {site}</title>" in html
+    assert f'<meta property="og:title" content="Tema 1 · SE101 · {site}">' in html
 
 
 def test_og_site_name_and_default_type(test_app):

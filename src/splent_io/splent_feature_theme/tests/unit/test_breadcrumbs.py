@@ -15,7 +15,7 @@ STORE_NAV = [
     {"label": "Publish", "href": "/marketplace/publish"},
     {"label": "Configurator", "href": "/configurator"},
 ]
-SITE = ["SPLENT Marketplace", "splent_marketplace_app"]
+SITE = ["Acme Store", "acme_store"]
 
 
 @pytest.fixture(autouse=True)
@@ -29,8 +29,8 @@ def _labels(trail):
 
 def test_numeric_segments_draw_no_crumb():
     """Date-shaped permalinks skip the numbers: Home > Title, not 2026 > 06."""
-    trail = build_trail("/2026/06/20/diverso-days-2026/", "Diverso Days 2026", NAV)
-    assert _labels(trail) == ["Home", "Diverso Days 2026"]
+    trail = build_trail("/2026/06/20/open-day-2026/", "Open Day 2026", NAV)
+    assert _labels(trail) == ["Home", "Open Day 2026"]
 
 
 def test_section_crumb_comes_from_the_nav():
@@ -45,7 +45,7 @@ def test_section_crumb_comes_from_the_nav():
 def test_the_site_suffix_never_reaches_the_last_crumb():
     trail = build_trail(
         "/marketplace/spls",
-        "Product lines · SPLENT Marketplace",
+        "Product lines · Acme Store",
         STORE_NAV,
         site_names=SITE,
     )
@@ -73,7 +73,7 @@ def test_an_em_dash_inside_a_page_name_is_kept():
 
 def test_the_legacy_em_dash_suffix_is_still_stripped():
     trail = build_trail(
-        "/library/tema-1", "Tema 1 — EGC Wiki", [], site_names=["EGC Wiki"]
+        "/library/tema-1", "Tema 1 — Acme Wiki", [], site_names=["Acme Wiki"]
     )
     assert trail[-1]["label"] == "Tema 1"
 
@@ -115,9 +115,7 @@ def test_a_page_without_a_title_is_named_by_the_nav():
 
 
 def test_a_page_titled_only_with_the_site_name_falls_back_to_its_address():
-    trail = build_trail(
-        "/marketplace/spls", "SPLENT Marketplace", STORE_NAV, site_names=SITE
-    )
+    trail = build_trail("/marketplace/spls", "Acme Store", STORE_NAV, site_names=SITE)
     assert trail[-1]["label"] == "Product lines"
 
 
@@ -168,9 +166,7 @@ def test_a_page_named_like_a_linked_ancestor_keeps_the_ancestor_and_its_name():
 
 def test_a_self_named_page_keeps_its_title_as_written_behind_a_site_suffix():
     nav = [{"label": "Team", "href": "/team"}]
-    trail = build_trail(
-        "/team/team", "Team — InnoSoft Days", nav, site_names=["InnoSoft Days"]
-    )
+    trail = build_trail("/team/team", "Team — Acme Days", nav, site_names=["Acme Days"])
 
     assert _labels(trail) == ["Home", "Team", "Team"]
     assert trail[1]["url"] == "/team"

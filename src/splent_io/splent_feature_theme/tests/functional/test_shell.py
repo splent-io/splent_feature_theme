@@ -19,7 +19,7 @@ from splent_framework.nav import nav_registry
 
 TRAIL = [
     {"label": "Courses", "url": "/courses"},
-    {"label": "EGC", "url": "/courses/egc"},
+    {"label": "SE101", "url": "/courses/se101"},
     {"label": "Tema 1", "url": None},
 ]
 
@@ -49,17 +49,17 @@ def test_shell_renders_no_breadcrumb_when_the_page_gives_no_trail(test_app):
 
 
 def test_shell_renders_the_entries_it_is_given(test_app):
-    with test_app.test_request_context("/courses/egc/tema-1"):
+    with test_app.test_request_context("/courses/se101/tema-1"):
         html = render_template("public_base.html", breadcrumb=TRAIL)
 
     assert 'class="block block-breadcrumb"' in html
     assert '<a class="breadcrumb-link" href="/courses">Courses</a>' in html
-    assert '<a class="breadcrumb-link" href="/courses/egc">EGC</a>' in html
+    assert '<a class="breadcrumb-link" href="/courses/se101">SE101</a>' in html
 
 
 def test_last_entry_is_the_current_page_and_not_a_link(test_app):
     """Where the reader already is: text, marked as current, never a link."""
-    with test_app.test_request_context("/courses/egc/tema-1"):
+    with test_app.test_request_context("/courses/se101/tema-1"):
         html = render_template("public_base.html", breadcrumb=TRAIL)
 
     assert '<span class="breadcrumb-current" aria-current="page">Tema 1</span>' in html
@@ -68,10 +68,10 @@ def test_last_entry_is_the_current_page_and_not_a_link(test_app):
 
 def test_separators_are_never_written_into_the_markup(test_app):
     """CSS draws them, so the labels are the only text in the list."""
-    with test_app.test_request_context("/courses/egc/tema-1"):
+    with test_app.test_request_context("/courses/se101/tema-1"):
         html = render_template("public_base.html", breadcrumb=TRAIL)
 
-    assert _trail_text(html) == ["Courses", "EGC", "Tema", "1"]
+    assert _trail_text(html) == ["Courses", "SE101", "Tema", "1"]
 
 
 # --- the automatic trail ----------------------------------------------------
@@ -110,7 +110,7 @@ def test_default_mode_hides_the_auto_trail_on_a_top_level_page(
 ):
     """ "deep" is the default: one level down, a reader is not lost, so the
     shell emits no markup at all, exactly like a page that passes nothing."""
-    # The default whatever the product under test sets (uvlhub sets "all").
+    # The default whatever the product under test sets (one may set "all").
     breadcrumbs_mode("")
     with test_app.test_request_context("/library"):
         html = render_template("public_base.html")
@@ -192,7 +192,7 @@ def test_an_explicit_trail_wins_over_the_automatic_one(
         html = render_template("public_base.html", breadcrumb=TRAIL)
 
     assert '<a class="breadcrumb-link" href="/courses">Courses</a>' in html
-    assert _trail_text(html) == ["Courses", "EGC", "Tema", "1"]
+    assert _trail_text(html) == ["Courses", "SE101", "Tema", "1"]
     trail = html.split('<ol class="breadcrumb-trail">', 1)[1].split("</ol>", 1)[0]
     assert 'href="/library"' not in trail
 

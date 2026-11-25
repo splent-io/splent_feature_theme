@@ -15,7 +15,7 @@ from splent_io.splent_feature_theme.routes import back_to
     [
         (None, "/"),
         ("", "/"),
-        ("http://localhost/courses/egc?x=1", "/courses/egc?x=1"),
+        ("http://localhost/courses/se101?x=1", "/courses/se101?x=1"),
         ("HTTP://LOCALHOST/courses", "/courses"),
         ("/courses", "/courses"),
         ("http://localhost", "/"),
@@ -35,11 +35,11 @@ def test_back_to_stays_on_this_host(referrer, expected):
 
 def test_a_same_host_referer_is_followed(test_client):
     response = test_client.get(
-        "/lang/es", headers={"Referer": "http://localhost/courses/egc?x=1"}
+        "/lang/es", headers={"Referer": "http://localhost/courses/se101?x=1"}
     )
 
     assert response.status_code == 302
-    assert response.headers["Location"] == "/courses/egc?x=1"
+    assert response.headers["Location"] == "/courses/se101?x=1"
 
 
 def test_a_referer_elsewhere_goes_home(test_client):

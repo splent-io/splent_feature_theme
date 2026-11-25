@@ -256,7 +256,7 @@ a:hover { text-decoration: underline; }
     vertical-align: -.1em;
 }
 /* The separator is drawn, not written. A "/" in `content:` is announced by
-   VoiceOver and NVDA, so the trail is read as "Courses slash EGC slash Tema
+   VoiceOver and NVDA, so the trail is read as "Courses slash SE101 slash Tema
    1"; a slanted hairline says the same thing to the eye and nothing at all to
    a screen reader. */
 .breadcrumb-level + .breadcrumb-level::before {

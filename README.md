@@ -337,7 +337,7 @@ there.
 ```toml
 # the product's pyproject.toml
 [tool.splent.config]
-SITE_NAME = "uvlhub"
+SITE_NAME = "my_product"
 SITE_LOGO = "media/logos/default.svg"
 SITE_BRAND_MODE = "logo"
 THEME_TOKENS = '{"primary": "#287FB9", "font_url": "", "font_body": "system-ui, sans-serif"}'

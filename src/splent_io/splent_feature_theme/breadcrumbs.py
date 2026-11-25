@@ -37,7 +37,7 @@ from flask_babel import gettext as _
 from splent_io.splent_feature_theme.titles import page_name, plain
 
 # A slug is lowercase words joined by dashes; it reads better as words. Any
-# other segment (cms_spl, EGC, v2.1) is a name and is shown as written.
+# other segment (cms_spl, SE101, v2.1) is a name and is shown as written.
 _SLUG = re.compile(r"^[a-z]+(?:[- ][a-z]+)*$")
 
 

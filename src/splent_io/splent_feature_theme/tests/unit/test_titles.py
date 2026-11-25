@@ -56,11 +56,9 @@ def test_the_suffix_is_recognised_whatever_its_case():
 
 def test_the_product_folder_name_counts_as_the_site_name():
     """Older pages suffix {{ SPLENT_APP }}, the product's folder name."""
-    title = document_title(
-        "Projects — diversolab_app", "DiversoLab", ["diversolab_app"]
-    )
+    title = document_title("Projects — acme_app", "Acme", ["acme_app"])
 
-    assert title == "Projects · DiversoLab"
+    assert title == "Projects · Acme"
 
 
 def test_a_title_that_opens_with_the_site_name_is_kept_whole():
@@ -71,7 +69,7 @@ def test_a_title_that_opens_with_the_site_name_is_kept_whole():
 
 
 def test_a_longer_page_name_keeps_its_own_parts():
-    assert document_title("Tema 1 · EGC", "EGC Wiki") == "Tema 1 · EGC · EGC Wiki"
+    assert document_title("Tema 1 · SE101", "Acme Wiki") == "Tema 1 · SE101 · Acme Wiki"
 
 
 def test_a_name_that_merely_ends_like_the_site_is_left_alone():

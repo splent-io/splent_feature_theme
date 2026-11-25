@@ -1,9 +1,10 @@
 """What the site calls itself, read from the product's environment.
 
 The shell has always taken these from ``app.config`` and nothing ever put
-them there, so ``SITE_NAME=egc.us.es`` in a product's .env changed nothing
-and every product's header showed the package name instead: ``egc_wiki``,
-which is what the code calls it and not what anybody types into a browser.
+them there, so ``SITE_NAME=wiki.example.org`` in a product's .env changed
+nothing and every product's header showed the package name instead:
+``wiki_app``, which is what the code calls it and not what anybody types
+into a browser.
 
 Same shape as the language: a product's identity is configuration of the
 product, and a feature that renders it has to read it from somewhere.

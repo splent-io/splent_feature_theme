@@ -17,7 +17,8 @@ def test_a_short_hex_counts_and_a_word_does_not():
 
 
 def test_the_old_blue_is_too_faint_for_white_text_and_the_new_one_is_not():
-    # uvlhub.io's #1b84ff under white button text, and 3.0's #0b6fe0 (UXA-02).
+    # A bright blue (#1b84ff) under white button text, and a darker one
+    # (#0b6fe0) that reads (UXA-02).
     values = {
         "brand_text": "#071437",
         "brand_heading": "#071437",
