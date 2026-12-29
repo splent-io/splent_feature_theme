@@ -375,3 +375,15 @@ msgstr "Patrocinadores"
 
 msgid "Gallery"
 msgstr "Galería"
+
+#: templates/public_base.html
+msgid "Skip to content"
+msgstr "Saltar al contenido"
+
+#: templates/public_base.html
+msgid "Image viewer"
+msgstr "Visor de imágenes"
+
+#: templates/public_base.html
+msgid "Open image"
+msgstr "Abrir la imagen"

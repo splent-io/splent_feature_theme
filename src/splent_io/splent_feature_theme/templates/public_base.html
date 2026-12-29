@@ -69,8 +69,11 @@
 
 <body class="cms-public"
       data-lightbox-close="{{ _('Close') }}" data-lightbox-prev="{{ _('Previous') }}" data-lightbox-next="{{ _('Next') }}"
+      data-lightbox-label="{{ _('Image viewer') }}" data-lightbox-open="{{ _('Open image') }}"
       data-lightbox-play="{{ _('Start slideshow') }}" data-lightbox-pause="{{ _('Pause slideshow') }}">
 
+    {# The first thing a keyboard reaches: past the header, to the page. #}
+    <a class="skip-link" href="#content">{{ _('Skip to content') }}</a>
     {% for hook in get_template_hooks("layout.body_start") %}{{ hook() | safe }}{% endfor %}
 
     <header class="site-header">
@@ -78,7 +81,7 @@
             {% set brand_mode = setting('site_brand_mode', config.get('SITE_BRAND_MODE', 'both')) %}
             {% set logo_size = setting('site_logo_size', config.get('SITE_LOGO_SIZE', '40')) %}
             <a class="site-brand" href="/">
-                {% if site.logo and brand_mode in ('logo', 'both') %}<img class="site-brand__logo" src="{{ url_for('static', filename=site.logo) }}" alt="{{ site.name }}" style="height:{{ logo_size }}px;width:auto">{% endif %}
+                {% if site.logo and brand_mode in ('logo', 'both') %}<img class="site-brand__logo" src="{{ url_for('static', filename=site.logo) }}" alt="{{ '' if brand_mode == 'both' else site.name }}" style="height:{{ logo_size }}px;width:auto">{% endif %}
                 {% if brand_mode in ('text', 'both') %}<span class="site-brand__name">{{ site.name }}</span>{% endif %}
             </a>
             <button class="site-nav-toggle" type="button" aria-label="{{ _('Menu') }}" aria-expanded="false" aria-controls="site-nav">
@@ -137,11 +140,16 @@
     </div>
     {%- endif %}
 
+    {# The hero holds the page's h1, so it is part of the main content. The
+       page itself keeps a .site-main of its own, which is what the skins and
+       the features style. #}
+    <main class="site-content" id="content" tabindex="-1">
     {% for hook in get_template_hooks("layout.hero") %}{{ hook() | safe }}{% endfor %}
     {% block hero %}{% endblock %}
 
-    <main class="site-main">
+    <div class="site-main">
         {{ page_content }}
+    </div>
     </main>
 
     <footer class="site-footer">

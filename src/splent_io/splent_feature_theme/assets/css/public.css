@@ -17,7 +17,18 @@ body.cms-public {
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
-.site-main { flex: 1 0 auto; }   /* push the footer to the bottom */
+/* The hero and the page, as one column: it pushes the footer to the bottom. */
+.site-content { flex: 1 0 auto; display: flex; flex-direction: column; }
+.site-content:focus { outline: none; }
+.site-main { flex: 1 0 auto; }
+
+/* Out of sight until the keyboard reaches it. */
+.skip-link {
+    position: absolute; left: .75rem; top: -10rem; z-index: 1000;
+    padding: .6rem 1rem; border-radius: var(--brand-radius);
+    background: var(--brand-text); color: var(--brand-bg); font-weight: 600;
+}
+.skip-link:focus { top: .75rem; }
 
 h1, h2, h3, h4 {
     font-family: var(--brand-font-heading);
@@ -389,8 +400,9 @@ a:hover { text-decoration: underline; }
    copyright sat in the far corner and "Made with SPLENT", pushed to the
    right edge of a box starting at zero, landed in the middle of nowhere. */
 .site-footer__legal { color: var(--brand-muted); margin-block-start: 1.25rem; font-size: .85rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.site-footer__madewith a { color: var(--brand-primary); font-weight: 700; }
-.site-footer__madewith a:hover { text-decoration: underline; }
+/* The colour of the text around it, which reads on any footer. A brand colour
+   may not. */
+.site-footer__madewith a { color: inherit; font-weight: 700; text-decoration: underline; }
 
 /* ── Touch targets on a phone ───────────────────────────────────────────
    After the base rules of the language switcher and the footer, so these
@@ -796,6 +808,7 @@ img[data-lightbox],
 }
 
 body.lightbox-open { overflow: hidden; }
+.lightbox:focus { outline: none; }
 
 .lightbox {
     position: fixed;
@@ -893,4 +906,15 @@ body.lightbox-open { overflow: hidden; }
     .lightbox__nav--prev { left: .25rem; }
     .lightbox__nav--next { right: .25rem; }
     .lightbox__img { max-height: calc(100vh - 6rem); }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────────
+   A reader who asks the system for less motion gets none here. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
 }

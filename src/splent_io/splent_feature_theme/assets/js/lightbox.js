@@ -16,6 +16,10 @@
  *    dark backdrop close it. When the thumbnail is wrapped in a link to the
  *    full-size image, that link is what opens (never in a new tab), so the
  *    markup degrades to a plain image link without JavaScript.
+ *
+ *    With a keyboard, an image that opens takes the focus and Enter or the
+ *    space bar opens it. The viewer keeps the focus while it is open and
+ *    gives it back to the picture it was opened from.
  */
 (function () {
     "use strict";
@@ -46,6 +50,8 @@
     var timer = null;
     var touchX = null;
     var galleryEl = null;
+    var opener = null;
+    var OPENABLE = ".prose img, img[data-lightbox], [data-lightbox] img, [data-lightbox-gallery] img, .gallery-grid img";
 
     /* The full-size source of a thumbnail: the wrapping link when it points
        at an image, else the image itself. */
@@ -81,6 +87,7 @@
     /* Re-read the open gallery (a page of photos was appended by infinite
        scroll); the current picture keeps its position. */
     function refresh() {
+        prepare();
         if (!overlay || !galleryEl) return;
         var current = items[index] ? items[index].src : null;
         var imgs = galleryEl.querySelectorAll("img");
@@ -116,9 +123,37 @@
         overlay.classList.add("is-playing");
     }
 
+    /* A picture inside a link takes the focus with the link; one on its own
+       becomes a button. A link to another page stays a link. */
+    function prepare() {
+        Array.prototype.forEach.call(document.querySelectorAll(OPENABLE), function (img) {
+            if (img.closest("a, button") || img.hasAttribute("tabindex")) return;
+            img.tabIndex = 0;
+            img.setAttribute("role", "button");
+            img.setAttribute("aria-haspopup", "dialog");
+            if (!captionOf(img)) img.setAttribute("aria-label", labels().open);
+        });
+    }
+
+    /* Tab goes round the controls of the open viewer. */
+    function keepFocus(e) {
+        var buttons = overlay.querySelectorAll("button");
+        var first = buttons[0];
+        var last = buttons[buttons.length - 1];
+        var inside = overlay.contains(document.activeElement);
+        if (e.shiftKey && (!inside || document.activeElement === first || document.activeElement === overlay)) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+
     function closeLightbox() {
         stopSlideshow();
         if (overlay) overlay.remove();
+        if (overlay && opener && document.contains(opener)) opener.focus();
         overlay = null;
         items = [];
         document.removeEventListener("keydown", onKey);
@@ -158,7 +193,9 @@
         if (e.key === "Escape") { closeLightbox(); }
         else if (e.key === "ArrowRight") { stopSlideshow(); show(index + 1); }
         else if (e.key === "ArrowLeft") { stopSlideshow(); show(index - 1); }
-        else if (e.key === " " && items.length > 1) { e.preventDefault(); timer ? stopSlideshow() : startSlideshow(); }
+        else if (e.key === "Tab") { keepFocus(e); }
+        // On a button the space bar presses that button.
+        else if (e.key === " " && items.length > 1 && !(e.target.closest && e.target.closest("button"))) { e.preventDefault(); timer ? stopSlideshow() : startSlideshow(); }
     }
 
     function labels() {
@@ -166,6 +203,8 @@
            <body>; the English fallback keeps the control usable everywhere. */
         var b = document.body.dataset;
         return {
+            label: b.lightboxLabel || "Image viewer",
+            open: b.lightboxOpen || "Open image",
             close: b.lightboxClose || "Close",
             prev: b.lightboxPrev || "Previous",
             next: b.lightboxNext || "Next",
@@ -176,6 +215,7 @@
 
     function openLightbox(img, opts) {
         closeLightbox();
+        opener = img.closest("a") || img;
         collect(img);
         var L = labels();
         var multi = items.length > 1;
@@ -183,6 +223,8 @@
         overlay.className = "lightbox" + (multi ? " lightbox--gallery" : "");
         overlay.setAttribute("role", "dialog");
         overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-label", L.label);
+        overlay.tabIndex = -1;
         overlay.innerHTML =
             '<div class="lightbox__bar">' +
                 '<span class="lightbox__counter" aria-live="polite"></span>' +
@@ -217,8 +259,8 @@
         document.body.appendChild(overlay);
         document.body.classList.add("lightbox-open");
         show(index);
-        var closeBtn = overlay.querySelector(".lightbox__close");
-        if (closeBtn) closeBtn.focus();
+        // The viewer itself, so the space bar still plays and pauses.
+        overlay.focus();
         if (opts && opts.play && multi) startSlideshow();
     }
 
@@ -233,9 +275,12 @@
     };
 
     document.addEventListener("click", function (e) {
-        var img = e.target.closest(
-            ".prose img, img[data-lightbox], [data-lightbox] img, [data-lightbox-gallery] img, .gallery-grid img"
-        );
+        var img = e.target.closest(OPENABLE);
+        if (!img && e.target.matches("a")) {
+            // Enter on a link clicks the link, not the picture in it.
+            img = e.target.querySelector("img");
+            if (img && !img.matches(OPENABLE)) img = null;
+        }
         if (!img) return;
         var link = img.closest("a");
         // An image that links somewhere else keeps its link; a link to the
@@ -244,4 +289,13 @@
         e.preventDefault();
         openLightbox(img);
     });
+    document.addEventListener("keydown", function (e) {
+        if (overlay || (e.key !== "Enter" && e.key !== " ")) return;
+        if (!e.target.matches || !e.target.matches(OPENABLE)) return;
+        e.preventDefault();
+        openLightbox(e.target);
+    });
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", prepare);
+    else prepare();
 })();

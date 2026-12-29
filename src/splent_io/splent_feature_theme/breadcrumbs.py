@@ -72,7 +72,7 @@ def build_trail(path, page_title, nav, mode="deep", site_names=()):
             continue
         else:
             # A level with no page of its own; the block renders it as text.
-            trail.append({"label": _humanise(segment), "url": None})
+            trail.append({"label": _named(segment), "url": None})
 
     here = _address(path)
     written = page_name(page_title, list(site_names or ()), leading=False)
@@ -91,7 +91,7 @@ def build_trail(path, page_title, nav, mode="deep", site_names=()):
             title = written
         else:
             own = known.get(here)
-            title = own["label"] if own else _humanise(segments[-1])
+            title = own["label"] if own else _named(segments[-1])
 
     # A level named exactly like the page says the same thing twice, but
     # only a level that leads nowhere else may go. A linked ancestor is the
@@ -139,6 +139,12 @@ def _nav_addresses(nav):
                 continue  # an external link names no level of this site
             known.setdefault(_address(href), entry)
     return known
+
+
+def _named(segment):
+    """A level nobody named, as text, in the reader's language when a feature
+    translates that word (/survey/2026 reads "Encuesta" in Spanish)."""
+    return _(_humanise(segment))
 
 
 def _humanise(segment):
