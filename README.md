@@ -317,7 +317,7 @@ editor's, which wins over all of them where it has a value.
 | Key | Type | Bind | Default | What it does |
 |---|---|---|---|---|
 | `SITE_NAME` | str | runtime | the package name | What the site calls itself in the header, the browser tab and the footer. |
-| `SITE_TAGLINE` | str | runtime | empty | The line under the name. |
+| `SITE_TAGLINE` | str | runtime | empty | The line under the name. One text for every language, or one for each: `es:Hola\|en:Hello`. |
 | `SITE_LOGO` | str | runtime | empty | The header logo, a path inside the product's static folder. Empty draws no logo. |
 | `SITE_BRAND_MODE` | enum | runtime | `both` | How the header brand renders: `logo`, `text` or `both`. |
 | `SITE_LOGO_SIZE` | int, `16` to `200` | runtime | `40` | The logo height in pixels. |

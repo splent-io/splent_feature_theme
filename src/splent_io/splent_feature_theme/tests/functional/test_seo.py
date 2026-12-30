@@ -10,6 +10,7 @@ ships one. robots.txt goes through the test client, since that contract is
 an HTTP one.
 """
 
+import pytest
 from flask import render_template, render_template_string, url_for
 
 CHILD = '{% extends "public_base.html" %}{% block title %}Tema 1 · SE101{% endblock %}'
@@ -79,6 +80,18 @@ def test_meta_description_falls_back_to_the_site_tagline(test_app):
 
     assert '<meta name="description" content="Wiki del curso">' in html
     assert '<meta property="og:description" content="Wiki del curso">' in html
+
+
+@pytest.mark.parametrize("locale, text", [("es", "La wiki"), ("en", "The wiki")])
+def test_the_tagline_can_be_written_per_language(test_app, monkeypatch, locale, text):
+    monkeypatch.setitem(test_app.config, "SITE_TAGLINE", "es:La wiki|en:The wiki")
+    monkeypatch.setitem(test_app.config, "BABEL_SUPPORTED_LOCALES", ["es", "en"])
+    monkeypatch.setitem(test_app.config, "BABEL_DEFAULT_LOCALE", locale)
+
+    html = _render(test_app)
+
+    assert f'<meta name="description" content="{text}">' in html
+    assert "es:La wiki" not in html
 
 
 def test_no_description_meta_when_nothing_provides_one(test_app):

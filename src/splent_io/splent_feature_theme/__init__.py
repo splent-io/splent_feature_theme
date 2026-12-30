@@ -135,6 +135,7 @@ def inject_context_vars(app):
         def _translate(s):
             return s
 
+    from splent_framework.i18n import localized
     from splent_framework.services.service_locator import service_proxy
 
     def _s(key, default):
@@ -194,7 +195,8 @@ def inject_context_vars(app):
             "site_name",
             app.config.get("SITE_NAME") or os.getenv("SPLENT_APP") or "Site",
         ),
-        "tagline": _s("site_tagline", app.config.get("SITE_TAGLINE", "")),
+        # A sentence, so it can be written per language: "es:Hola|en:Hello".
+        "tagline": localized(_s("site_tagline", app.config.get("SITE_TAGLINE", ""))),
         "nav": nav,
         "footer_nav": footer_nav,
         "social": app.config.get("SITE_SOCIAL", []),
