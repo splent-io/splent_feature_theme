@@ -131,6 +131,9 @@
 
         figure.appendChild(bar);
         figure.appendChild(pre);
+        // A long line scrolls sideways, and the arrow keys only scroll what
+        // has the focus.
+        pre.tabIndex = 0;
 
         var restore = null;
         button.addEventListener("click", function () {

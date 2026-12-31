@@ -634,7 +634,7 @@ a:hover { text-decoration: underline; }
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--code-fg) 55%, transparent);
+    color: color-mix(in srgb, var(--code-fg) 75%, transparent);
 }
 
 .cms-public .code-block__copy {
